@@ -25,7 +25,7 @@ La source éditable est le classeur `docs/gantt_source.xlsx`, dont les colonnes 
 
 ![Gantt réalisé, prévu en gris et réalisé en couleur](docs/gantt_realise.png)
 
-À la fin de la semaine 6, 16 tâches sur 19 sont terminées. La rédaction du rapport, à 80 % comme prévu, et le code finalisé avec l'archive sont en cours ; le bilan du Gantt reste à faire en semaine 7. Le réplicateur et les écarts à la théorie, prévus en semaine 5, se terminent en semaine 6 avec le calcul de la meilleure réponse contre tit-for-tat. Les tâches prévues en semaines 3 et 4, intégrées en semaine 5, restent le principal écart du projet ; les parties LLM, à l'inverse, ont été terminées une semaine plus tôt que prévu grâce au GPU.
+La section 7.5 fait le bilan de l'écart entre le prévu et le réalisé.
 
 ### 7.3 Discipline Git
 
@@ -35,4 +35,20 @@ La règle de sécurité du guide sur Ollama est appliquée dans le code et écri
 
 ### 7.4 Points d'avancement
 
-Chaque semaine, un mini livrable PDF de deux pages au plus est présenté en dix minutes par le membre désigné ; tous sont dans `docs/avancement/`. Il suit toujours la même trame : l'objet, ce qui a été réalisé, les choix, les écarts entre le prévu et le réalisé, les questions au professeur, le plan de la semaine suivante et le Gantt en annexe. Wilfried a présenté la semaine 1 (cadrage, fiche de lecture, Gantt prévisionnel) et Assia la semaine 2 (prototype Python). Marwane a présenté la semaine 5 (outils de l'agent, joueur LLM et protocole complet des expériences) et Jihane présente la semaine 6 (code finalisé et rapport à 80 %). Les questions posées au professeur figurent dans chaque point d'avancement.
+Chaque semaine, un mini livrable PDF de deux pages au plus est présenté en dix minutes par le membre désigné ; tous sont dans `docs/avancement/`. Il suit toujours la même trame : l'objet, ce qui a été réalisé, les choix, les écarts entre le prévu et le réalisé, les questions au professeur, le plan de la semaine suivante et le Gantt en annexe. Wilfried a présenté la semaine 1 (cadrage, fiche de lecture, Gantt prévisionnel), Assia la semaine 2 (prototype Python), Marwane la semaine 5 (outils de l'agent, joueur LLM et protocole complet des expériences), Jihane la semaine 6 (code finalisé et rapport à 80 %) et de nouveau Wilfried la semaine 7 (remise et bilan). Les questions posées au professeur figurent dans chaque point d'avancement.
+
+<!-- >>> S7-JIHANE : section 7.5, bilan du Gantt (docs/taches/jihane_s7.md)
+### 7.5 Bilan du Gantt
+
+À la remise, 19 tâches sur 19 sont terminées. Les tâches dont la fin réelle diffère de la fin prévue sont les suivantes.
+
+- Outils @tool tournoi_axelrod et replicateur ; Tests hors ligne (faux modèle scripté) : prévus en S3, terminés en S5.
+- Agent LangChain avec Ollama (verbose=True) ; Chaîne prompt | modèle | parseur, format CHOIX ; Premiers classements selon ε, TFT généreux ; Gantt mis à jour (mi-parcours) : prévus en S4, terminés en S5.
+- Réplicateur et écarts à la théorie : prévu en S5, terminé en S6.
+- Rédaction du rapport (80 % en S6) : prévue de S5 à S6, terminée en S7.
+- Parties LLM : 10 x 10 manches, 2 modèles : prévues de S5 à S6, terminées dès S5.
+
+Le premier écart est le plus important. Le calendrier des séances s'est décalé avec le jour férié du 18 novembre, et deux membres n'ont rejoint le dépôt qu'au début de la semaine 5 : le contenu prévu en semaines 3 et 4 a donc été intégré dans la première tranche, en semaine 5, ce qui a chargé cette semaine. Le deuxième vient de l'analyse : expliquer l'écart entre les agents LLM et l'induction à rebours a demandé la meilleure réponse contre tit-for-tat, calculée en semaine 6. Le rapport, à 80 % en semaine 6 comme prévu, a été achevé en semaine 7 avec ce bilan. Le seul écart favorable concerne les parties LLM, terminées une semaine plus tôt grâce au GPU gratuit.
+
+Si nous recommencions, nous ouvririons le dépôt à tous les membres dès la première séance et nous intégrerions chaque contribution la semaine où elle est prévue, plutôt que de rattraper deux semaines en une seule.
+<<< S7-JIHANE -->

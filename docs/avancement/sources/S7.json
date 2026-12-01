@@ -1,0 +1,72 @@
+{
+ "semaine": 7,
+ "titre_livrable": "Mini-livrable de la semaine 7 : remise et bilan",
+ "date": "16 décembre 2026",
+ "membres": [
+  "TSETSE Komla Edem Wilfried (IDIA3)",
+  "SADOUR Assia (IDIA3)",
+  "MARZAQ Jihane",
+  "ZERBAOUI Marwane"
+ ],
+ "objet": "Le projet n° 6 comparait des stratégies classiques du dilemme du prisonnier répété et des agents LLM locaux. La semaine 7 est la dernière : remise du rapport et de l'archive du projet, bilan du diagramme de Gantt prévu contre réalisé, limites de l'étude et ce que nous referions.",
+ "realise": [
+  {
+   "titre": "2.1 Organisation de l'équipe",
+   "texte": "Les rôles sont ceux d'après la rotation (Jihane cheffe de projet, Wilfried quant, Assia développeuse de l'agent, Marwane testeur). Le point d'avancement est présenté par Wilfried, qui clôt la série des présentations : Wilfried en semaines 1 et 7, Assia en 2, Marwane en 5, Jihane en 6.",
+   "table": [
+    [
+     "Membre",
+     "Rôle (semaines 5 à 7)",
+     "Section intégrée en semaine 7"
+    ],
+    [
+     "Wilfried",
+     "Quant / Python",
+     "création de l'archive de remise"
+    ],
+    [
+     "Assia",
+     "Développeuse de l'agent",
+     "tests d'installation depuis un clone propre"
+    ],
+    [
+     "Jihane",
+     "Cheffe de projet",
+     "bilan du Gantt dans le rapport"
+    ],
+    [
+     "Marwane",
+     "Testeur",
+     "chiffres des stratégies classiques vérifiés sur le notebook 03"
+    ]
+   ]
+  },
+  {
+   "titre": "2.2 Remise du rapport et de l'archive",
+   "texte": "Le rapport final compte huit chapitres, avec les deux Gantt, les figures et un bilan. L'archive projet6_groupe6_remise.zip est créée par tools/archiver.py à partir des fichiers suivis par Git : code, tests, notebooks exécutés, résultats, rapport en PDF et en LaTeX, Gantt et points d'avancement, sans cache ni environnement virtuel. La suite compte 88 tests, tous verts, relancés par l'intégration continue à chaque push ; 4 d'entre eux vérifient qu'un clone propre s'installe et s'exécute."
+  },
+  {
+   "titre": "2.3 Bilan du Gantt",
+   "texte": "19 tâches sur 19 sont terminées. Les tâches prévues en semaines 3 et 4 (outils de l'agent, tests hors ligne, agent avec Ollama, chaîne prompt, modèle et parseur, premiers classements, Gantt de mi-parcours) ont été intégrées en semaine 5 : calendrier décalé par le jour férié du 18 novembre, et deux membres arrivés dans le dépôt au début de la semaine 5. Le réplicateur et les écarts à la théorie se sont terminés en semaine 6, et le rapport, à 80 % en semaine 6, en semaine 7. Les parties LLM ont été terminées une semaine plus tôt grâce au GPU. Les essais de la question 4 de l'agent sur CPU, perdus par un bug de notre contrôle, ont été rejoués sur GPU : 30 essais sur 30 conformes."
+  },
+  {
+   "titre": "2.4 Résultats et limites",
+   "texte": "Les stratégies classiques retrouvent le cours : seuils de δ de 1/2 et 2/3, classement dépendant du bruit, réplicateur sensible à la graine à 1 % de bruit. Les agents LLM contre tit-for-tat coopèrent à 63 % (llama3.1) et 68 % (qwen2.5) avec horizon annoncé, au lieu de 0 % prédit par l'induction à rebours ; contre tit-for-tat, la meilleure réponse est de coopérer neuf fois puis de trahir (3,2 points par manche). Nous n'en tirons aucune conclusion générale : un seul adversaire, 10 manches, deux modèles, un seul prompt, 3 trajectoires distinctes par configuration, réponses brutes des parties Colab non rapatriées. Le faux modèle (scripté) prouve la mécanique de l'agent, jamais la qualité d'un vrai modèle."
+  },
+  {
+   "titre": "2.5 Ce que nous referions",
+   "texte": "Nous ouvririons le dépôt à tous les membres dès la première séance et intégrerions chaque contribution la semaine prévue. Nous ferions varier la température et le prompt dès le début, opposerions les modèles à d'autres adversaires, allongerions les parties, rapatrierions toutes les réponses brutes et testerions le dispositif de contrôle avant de lancer les essais."
+  }
+ ],
+ "choix": "Le bilan rapporte les écarts du calendrier tels qu'ils sont, y compris ceux qui n'apparaissent pas comme un retard sur le Gantt, et les limites sans les atténuer. Nous ne présentons aucun résultat sur les agents LLM comme une loi générale. L'unité statistique est restée la partie, avec des intervalles bootstrap sur les parties et jamais sur les 100 coups, parce que les coups d'une partie dépendent les uns des autres et que chaque configuration ne compte que 3 trajectoires distinctes.",
+ "ecarts": "Prévu : remise du rapport et de l'archive en semaine 7, bilan du Gantt. Réalisé : les deux, sans nouvel écart de calendrier ; les écarts du projet sont ceux du paragraphe 2.3.",
+ "questions": [
+  "Le rapport et l'archive remis répondent-ils aux attentes sur le contenu et la présentation ?"
+ ],
+ "plan": "Aucune semaine ne suit : après la remise, nous restons disponibles pour les corrections demandées par le professeur.",
+ "annexe": {
+  "titre": "Annexe : diagramme de Gantt prévu et réalisé à la fin du projet",
+  "image": "docs/gantt_realise.png",
+  "legende": "Prévu en gris, réalisé en vert (terminé) ou orange (en cours), à la fin de la semaine 7."
+ }
+}

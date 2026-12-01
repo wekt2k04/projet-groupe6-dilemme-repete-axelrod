@@ -14,9 +14,13 @@ Une section non intégrée est encadrée par deux repères (`# >>> S5-ASSIA ...`
 | S6 (9 décembre 2026) | Assia | les sections 4.2 « Les trois outils » et 4.3 « Deux niveaux de validation » du rapport | `docs/rapport/04_agents.md` | [assia_s6.md](assia_s6.md) |
 | S6 (9 décembre 2026) | Marwane | deux tests qui recalculent le tableau des parties LLM (section 5.3) depuis `resultats/` | `tests/test_livrables.py` | [marwane_s6.md](marwane_s6.md) |
 | S6 (9 décembre 2026) | Jihane | la conclusion du rapport (chapitre 8) | `docs/rapport/08_conclusion.md` | [jihane_s6.md](jihane_s6.md) |
+| S7 (16 décembre 2026) | Wilfried | la création de l'archive de remise (`creer_archive`) | `tools/archiver.py` | [wilfried_s7.md](wilfried_s7.md) |
+| S7 (16 décembre 2026) | Assia | quatre tests d'installation depuis un clone propre | `tests/test_installation.py` | [assia_s7.md](assia_s7.md) |
+| S7 (16 décembre 2026) | Marwane | un test qui retrouve chaque chiffre de la section 5.2 dans les sorties du notebook 03 | `tests/test_livrables.py` | [marwane_s7.md](marwane_s7.md) |
+| S7 (16 décembre 2026) | Jihane | la section 7.5 « Bilan du Gantt » du rapport | `docs/rapport/07_organisation_planification.md` | [jihane_s7.md](jihane_s7.md) |
 
-Déroulé de chaque semaine : Wilfried publie la tranche et annonce « merge fait » ; chaque membre fait `git pull`, décommente sa section, lance son test, commite à son nom, puis `git pull --rebase` et `git push`. Échéances : S5 avant la séance du mercredi 2 décembre ; S6 avant le mardi 8 décembre au soir.
+Déroulé de chaque semaine : Wilfried publie la tranche et annonce « merge fait » ; chaque membre fait `git pull`, décommente sa section, lance son test, commite à son nom, puis `git pull --rebase` et `git push`. Échéances : S5 avant la séance du mercredi 2 décembre ; S6 avant le mardi 8 décembre au soir ; S7 avant le mardi 15 décembre au soir.
 
-Points d'avancement : S5 présenté par Marwane ; S6 présenté par Jihane. Le rapporteur télécharge les PDF de la semaine, les dépose sur le Drive du professeur avant la séance et les présente en dix minutes.
+Points d'avancement : S5 présenté par Marwane ; S6 présenté par Jihane ; S7 présenté par Wilfried. Le rapporteur télécharge les PDF de la semaine, les dépose sur le Drive du professeur avant la séance et les présente en dix minutes.
 
 Règles : un commit à son nom par semaine (`[Prénom] verbe + objet (id)`), jamais sous le nom d'un autre, poussé directement sur `main` après les tests verts, aucune section modifiée hors de la sienne.

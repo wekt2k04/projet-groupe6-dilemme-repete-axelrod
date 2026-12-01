@@ -123,7 +123,7 @@
 \rule{\linewidth}{0.6pt}\par\vspace{0.4cm}
 {\LARGE\bfseries Dilemme du prisonnier répété :\par tournoi d'Axelrod et agents LLM\par}
 \vspace{0.3cm}
-{\large Projet intégrateur n\textsuperscript{o} 6 · Rapport d'étape · semaine 6\par}
+{\large Projet intégrateur n\textsuperscript{o} 6 · Rapport final\par}
 \vspace{0.2cm}\rule{\linewidth}{0.6pt}\par
 \vspace{2cm}
 {\large\bfseries Groupe 6\par}\vspace{0.3cm}
@@ -131,7 +131,7 @@
 \vspace{1.5cm}
 {\normalsize Encadrant : Pr Abdelilah JRAIFI\par}
 \vfill
-{\normalsize Année universitaire 2026-2027 · version du 9 décembre 2026\par}
+{\normalsize Année universitaire 2026-2027 · version du 16 décembre 2026\par}
 {\small Dépôt : github.com/wekt2k04/projet-groupe6-dilemme-repete-axelrod\par}
 \end{titlepage}
 \tableofcontents
@@ -962,14 +962,15 @@ stratégies que nous avons choisi.
 \subsection{6.1 Ce que la suite
 contient}\label{ce-que-la-suite-contient}
 
-La suite pytest compte 81 tests, tous verts, et s'exécute en quelques
-secondes avec la commande \texttt{python\ -m\ pytest} lancée depuis la
-racine du dépôt ; l'intégration continue la relance à chaque push sur le
-dépôt. Elle se répartit en six fichiers : 25 tests pour les fonctions
-pures de \texttt{jeux.py}, 16 pour les outils et la boucle de l'agent
-hors ligne, 16 pour le joueur LLM, 6 pour les contrôles automatiques des
-essais de l'agent, 13 pour le module d'expériences et 5 pour la
-cohérence des livrables. Les trois premiers fichiers sont décrits aux
+La suite pytest compte 88 tests, tous verts, et s'exécute en une dizaine
+de secondes avec la commande \texttt{python\ -m\ pytest} lancée depuis
+la racine du dépôt ; l'intégration continue la relance à chaque push sur
+le dépôt. Elle se répartit en huit fichiers : 25 tests pour les
+fonctions pures de \texttt{jeux.py}, 16 pour les outils et la boucle de
+l'agent hors ligne, 16 pour le joueur LLM, 6 pour les contrôles
+automatiques des essais de l'agent, 13 pour le module d'expériences, 7
+pour la cohérence des livrables, 4 pour l'installation et 1 pour
+l'archive de remise. Les trois premiers fichiers sont décrits aux
 chapitres 3 et 4 ; nous développons ici les autres.
 
 Les 13 tests du module d'expériences vérifient les briques statistiques
@@ -984,14 +985,22 @@ plus de 16 manches). L'un vérifie que le bootstrap porte sur les parties
 et non sur les coups, un autre que des trajectoires identiques ne sont
 comptées qu'une fois.
 
-Les 5 tests de cohérence des livrables relisent le dépôt comme le ferait
+Les 7 tests de cohérence des livrables relisent le dépôt comme le ferait
 un correcteur. Ils recalculent chaque cellule chiffrée du tableau des
 parties LLM (section 5.3) à partir des fichiers de \texttt{resultats/},
 recomptent les 400 coups et l'absence de réponse hors format, vérifient
-que le chapitre 4 décrit exactement les outils et les plafonds du code,
-que la rotation des rôles est la même dans le rapport et dans le
-classeur du Gantt, et que la conclusion reprend les chiffres des
-résultats.
+que chaque nombre de la section 5.2 se lit dans une sortie exécutée du
+notebook 03, que le chapitre 4 décrit exactement les outils et les
+plafonds du code, que la rotation des rôles est la même dans le rapport
+et dans le classeur du Gantt, que la conclusion reprend les chiffres des
+résultats, et que le bilan du Gantt nomme chaque tâche en retard. Les 4
+tests d'installation vérifient qu'un clone propre importe tous les
+modules sans Ollama, que chaque dépendance du code est déclarée dans
+\texttt{requirements.txt}, que les scripts répondent à \texttt{-\/-help}
+et que les notebooks livrés ont été exécutés sans erreur. Le test de
+l'archive crée la remise dans un dossier temporaire et vérifie qu'elle
+contient les fichiers exigés par le guide, et aucun cache ni
+environnement virtuel.
 
 \subsection{6.2 Des tests sans modèle, étiquetés comme
 tels}\label{des-tests-sans-moduxe8le-uxe9tiquetuxe9s-comme-tels}
@@ -1116,14 +1125,7 @@ par \texttt{tools/build\_gantt\_realise.py}.
 \caption{Gantt réalisé, prévu en gris et réalisé en couleur}
 \end{figure}
 
-À la fin de la semaine 6, 16 tâches sur 19 sont terminées. La rédaction
-du rapport, à 80 \% comme prévu, et le code finalisé avec l'archive sont
-en cours ; le bilan du Gantt reste à faire en semaine 7. Le réplicateur
-et les écarts à la théorie, prévus en semaine 5, se terminent en semaine
-6 avec le calcul de la meilleure réponse contre tit-for-tat. Les tâches
-prévues en semaines 3 et 4, intégrées en semaine 5, restent le principal
-écart du projet ; les parties LLM, à l'inverse, ont été terminées une
-semaine plus tôt que prévu grâce au GPU.
+La section 7.5 fait le bilan de l'écart entre le prévu et le réalisé.
 
 \subsection{7.3 Discipline Git}\label{discipline-git}
 
@@ -1161,11 +1163,51 @@ en dix minutes par le membre désigné ; tous sont dans
 qui a été réalisé, les choix, les écarts entre le prévu et le réalisé,
 les questions au professeur, le plan de la semaine suivante et le Gantt
 en annexe. Wilfried a présenté la semaine 1 (cadrage, fiche de lecture,
-Gantt prévisionnel) et Assia la semaine 2 (prototype Python). Marwane a
-présenté la semaine 5 (outils de l'agent, joueur LLM et protocole
-complet des expériences) et Jihane présente la semaine 6 (code finalisé
-et rapport à 80 \%). Les questions posées au professeur figurent dans
-chaque point d'avancement.
+Gantt prévisionnel), Assia la semaine 2 (prototype Python), Marwane la
+semaine 5 (outils de l'agent, joueur LLM et protocole complet des
+expériences), Jihane la semaine 6 (code finalisé et rapport à 80 \%) et
+de nouveau Wilfried la semaine 7 (remise et bilan). Les questions posées
+au professeur figurent dans chaque point d'avancement.
+
+\subsection{7.5 Bilan du Gantt}\label{bilan-du-gantt}
+
+À la remise, 19 tâches sur 19 sont terminées. Les tâches dont la fin
+réelle diffère de la fin prévue sont les suivantes.
+
+\begin{itemize}
+\tightlist
+\item
+  Outils @tool tournoi\_axelrod et replicateur ; Tests hors ligne (faux
+  modèle scripté) : prévus en S3, terminés en S5.
+\item
+  Agent LangChain avec Ollama (verbose=True) ; Chaîne prompt \textbar{}
+  modèle \textbar{} parseur, format CHOIX ; Premiers classements selon
+  ε, TFT généreux ; Gantt mis à jour (mi-parcours) : prévus en S4,
+  terminés en S5.
+\item
+  Réplicateur et écarts à la théorie : prévu en S5, terminé en S6.
+\item
+  Rédaction du rapport (80 \% en S6) : prévue de S5 à S6, terminée en
+  S7.
+\item
+  Parties LLM : 10 x 10 manches, 2 modèles : prévues de S5 à S6,
+  terminées dès S5.
+\end{itemize}
+
+Le premier écart est le plus important. Le calendrier des séances s'est
+décalé avec le jour férié du 18 novembre, et deux membres n'ont rejoint
+le dépôt qu'au début de la semaine 5 : le contenu prévu en semaines 3 et
+4 a donc été intégré dans la première tranche, en semaine 5, ce qui a
+chargé cette semaine. Le deuxième vient de l'analyse : expliquer l'écart
+entre les agents LLM et l'induction à rebours a demandé la meilleure
+réponse contre tit-for-tat, calculée en semaine 6. Le rapport, à 80 \%
+en semaine 6 comme prévu, a été achevé en semaine 7 avec ce bilan. Le
+seul écart favorable concerne les parties LLM, terminées une semaine
+plus tôt grâce au GPU gratuit.
+
+Si nous recommencions, nous ouvririons le dépôt à tous les membres dès
+la première séance et nous intégrerions chaque contribution la semaine
+où elle est prévue, plutôt que de rattraper deux semaines en une seule.
 
 \newpage
 

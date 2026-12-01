@@ -109,3 +109,36 @@ def test_rapport_complet_et_conclusion_fidele_aux_resultats():
         assert re.search(rf"{cooperation}\s%\spour {re.escape(modele)}", texte), modele
     assert "induction à rebours" in texte and "Ce que nous ne pouvons pas affirmer" in texte
 
+
+# ---- semaine 7 : bilan du Gantt (Jihane), chiffres des stratégies classiques (Marwane) -----------------------
+@pytest.mark.skipif(not section_integree(7, "S7-JIHANE"),
+                    reason="section S7-JIHANE à intégrer : bilan du Gantt (docs/taches/jihane_s7.md)")
+def test_bilan_du_gantt_conforme_au_classeur():
+    feuille = load_workbook(GANTT)["Gantt"]
+    col = {str(c.value).strip(): c.column - 1 for c in feuille[4] if c.value}
+    taches = [r for r in feuille.iter_rows(min_row=5, values_only=True) if r[col["Tâche"]]]
+    terminees = [r for r in taches if r[col["Statut"]] == "Terminé"]
+    for r in terminees:                                                       # une tâche terminée a ses semaines réelles
+        assert isinstance(r[col["Début réel (S)"]], int) and r[col["Fin réelle (S)"]] >= r[col["Début réel (S)"]]
+    bilan = chapitre(7).split("### 7.5")[1]
+    assert f"{len(terminees)} tâches sur {len(taches)}" in bilan
+    for r in taches:                                                          # chaque retard est nommé et expliqué
+        if r[col["Fin réelle (S)"]] and r[col["Fin réelle (S)"]] > r[col["Fin prévue (S)"]]:
+            assert r[col["Tâche"]] in bilan, r[col["Tâche"]]
+
+
+# >>> S7-MARWANE : chiffres des stratégies classiques vérifiés sur le notebook 03 (docs/taches/marwane_s7.md)
+# def test_chiffres_des_strategies_classiques_issus_du_notebook_03():
+#     """Chaque nombre et chaque pourcentage de la section 5.2 se lit dans une sortie exécutée du notebook 03."""
+#     carnet = json.loads((RACINE / "notebooks" / "03_experiences.ipynb").read_text(encoding="utf-8"))
+#     sorties = "".join("".join(o.get("text", "")) for c in carnet["cells"] if c["cell_type"] == "code"
+#                       for o in c.get("outputs", []))
+#     section = chapitre(5).split("### 5.2")[1].split("### 5.3")[0]
+#     section = "\n".join(l for l in section.splitlines() if not l.startswith("!["))   # légendes de figures exclues
+#     nombres = re.findall(r"\d+,\d+", section)
+#     assert len(nombres) >= 10
+#     for n in nombres:
+#         assert n.replace(",", ".") in sorties, n
+#     for n in map(int, re.findall(r"(\d+)\s%", section)):
+#         assert f"{n}%" in sorties or f"0.{n:02d}" in sorties or (n == 100 and "1.00" in sorties), f"{n} %"
+# <<< S7-MARWANE
