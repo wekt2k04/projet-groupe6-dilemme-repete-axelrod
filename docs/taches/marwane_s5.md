@@ -3,7 +3,7 @@
 **Ta section** : `S5-MARWANE`, quatre tests du joueur LLM : partie complète contre TFT, réponses sans `CHOIX :`, prompt, sécurité, dans `tests/test_joueur_llm.py`.  
 **Ton test** : `python -m pytest tests/test_joueur_llm.py -v` : avant ta modification `12 passed`, après `16 passed`.  
 **Ton commit** : `[Marwane] Tests du joueur LLM : partie contre TFT, hors format, sécurité (S5-M)`.  
-**Relecture de ta pull request** : Jihane.  
+**À pousser** : avant la séance du mercredi 2 décembre, directement sur `main`.  
 **Point d'avancement de la semaine** : présenté par Marwane.
 
 ## À quoi sert ta section
@@ -14,9 +14,9 @@ Le joueur LLM remplace une stratégie par un modèle de langage : il reçoit l'h
 
 0. **Une seule fois** : accepte l'invitation au dépôt (e-mail de GitHub ou https://github.com/notifications), puis fais ton premier commit en créant `docs/membres/marwane.md` d'après le modèle de `docs/membres/README.md` (message `[Marwane] Ajout de ma fiche membre`).
 
-1. Mets-toi à jour et crée ta branche :
+1. Après le message « merge fait », mets-toi à jour :
    ```
-   git checkout main && git pull && git checkout -b marwane-s5
+   git checkout main && git pull
    ```
 2. Ouvre `tests/test_joueur_llm.py` et cherche `S5-MARWANE`.
 3. Sélectionne toutes les lignes **entre** `# >>> S5-MARWANE` et `# <<< S5-MARWANE`, puis décommente-les : dans VS Code, `Ctrl+/` (clavier AZERTY : `Ctrl+:`), ou menu *Edit > Toggle Line Comment*. Vérifie que l'indentation est intacte.
@@ -27,15 +27,16 @@ Le joueur LLM remplace une stratégie par un modèle de langage : il reçoit l'h
    python -m pytest
    ```
    Ton test doit passer de `12 passed` à `16 passed`, et toute la suite doit rester verte.
-6. Commite à ton nom, pousse et ouvre la pull request vers `main` :
+6. Commite à ton nom et pousse directement sur `main` :
    ```
    git add tests/test_joueur_llm.py
    git commit -m "[Marwane] Tests du joueur LLM : partie contre TFT, hors format, sécurité (S5-M)"
-   git push -u origin marwane-s5
+   git pull --rebase
+   git push
    ```
-   Sur GitHub, clique sur *Compare & pull request*, demande la relecture à Jihane. L'intégration continue relance tous les tests : attends la coche verte avant la fusion.
+   Si `git push` est refusé, quelqu'un a poussé avant toi : relance `git pull --rebase` puis `git push`. L'intégration continue relance tous les tests sur GitHub (onglet *Actions*) : vérifie la coche verte.
 
-**Sans rien installer** : sur la page du dépôt, appuie sur la touche `.` (VS Code s'ouvre dans le navigateur). En bas à gauche, clique sur `main` puis *Create new branch* (`marwane-s5`) ; fais les étapes 2 à 4 ; dans l'onglet *Source Control*, écris le message de commit, *Commit & Push*, puis *Create Pull Request*. Le résultat des tests s'affiche dans la pull request (onglet *Checks*).
+**Sans rien installer** : sur la page du dépôt, appuie sur la touche `.` (VS Code s'ouvre dans le navigateur). Reste sur `main` ; fais les étapes 2 à 4 ; dans l'onglet *Source Control*, écris le message de commit puis *Commit & Push*. Le résultat des tests s'affiche dans l'onglet *Actions* du dépôt.
 
 ## Ta marge de liberté
 
@@ -50,4 +51,4 @@ L'essentiel est fait et testé. Tu peux améliorer **à l'intérieur de ta secti
 
 ## Tu présentes le point d'avancement (10 minutes)
 
-Télécharge `docs/avancement/S5.pdf` (le mini-livrable, Gantt en annexe) et `docs/rapport/rapport_groupe6_projet6.pdf` (le rapport à l'état de la semaine) depuis GitHub : ouvre le fichier puis *Download raw file*. Suis l'ordre du mini-livrable : objet, réalisé, choix, écarts prévu/réalisé, questions au professeur, plan de la semaine suivante, Gantt.
+Télécharge le mini-livrable `docs/avancement/S5.pdf` (Gantt en annexe) et le rapport à l'état de la semaine, `docs/rapport/rapport_groupe6_projet6.pdf`, par les liens directs https://github.com/wekt2k04/projet-groupe6-dilemme-repete-axelrod/raw/main/docs/avancement/S5.pdf et https://github.com/wekt2k04/projet-groupe6-dilemme-repete-axelrod/raw/main/docs/rapport/rapport_groupe6_projet6.pdf. Dépose-les sur le Drive du professeur **avant la séance** et poste-les dans le groupe. Suis l'ordre du mini-livrable : objet, réalisé, choix, écarts prévu/réalisé, questions au professeur, plan de la semaine suivante, Gantt.

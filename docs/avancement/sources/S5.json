@@ -12,7 +12,7 @@
  "realise": [
   {
    "titre": "2.1 Organisation de l'équipe",
-   "texte": "Les rôles ont tourné à la fin de la semaine 4. Le point d'avancement est présenté par Marwane. Chaque membre intègre une section de la tranche, liée à son rôle, vérifiée par un test dédié et soumise par une pull request (docs/taches/).",
+   "texte": "Les rôles ont tourné à la fin de la semaine 4. Le point d'avancement est présenté par Marwane. Chaque membre intègre une section de la tranche, liée à son rôle, vérifiée par un test dédié et poussée sur le dépôt sous son nom (docs/taches/).",
    "table": [
     [
      "Membre",
@@ -51,7 +51,7 @@
   },
   {
    "titre": "2.4 Agents LLM contre TFT",
-   "texte": "Les 4 configurations ont été jouées (10 parties de 10 manches, température 0,7, une graine par partie) sur un GPU T4 gratuit (Colab, Ollama 0.40.16, empreintes des modèles consignées) ; des parties rejouées sur CPU donnent exactement les mêmes trajectoires. Aucune réponse hors format sur les 400 coups. La coopération moyenne par partie est de 63 % pour llama3.1 avec horizon annoncé (IC95 bootstrap 36 à 90 %) et de 31 % sans annonce, de 68 % et 83 % pour qwen2.5, là où l'induction à rebours prédit 0 % avec horizon annoncé. Chaque configuration ne compte que 3 trajectoires distinctes sur 10 parties : les intervalles portent sur les parties, pas sur les coups. La suite pytest compte 75 tests une fois les sections de la semaine intégrées, relancés par l'intégration continue GitHub sur chaque pull request."
+   "texte": "Les 4 configurations ont été jouées (10 parties de 10 manches, température 0,7, une graine par partie) sur un GPU T4 gratuit (Colab, Ollama 0.40.16, empreintes des modèles consignées) ; des parties rejouées sur CPU donnent exactement les mêmes trajectoires. Aucune réponse hors format sur les 400 coups. La coopération moyenne par partie est de 63 % pour llama3.1 avec horizon annoncé (IC95 bootstrap 36 à 90 %) et de 31 % sans annonce, de 68 % et 83 % pour qwen2.5, là où l'induction à rebours prédit 0 % avec horizon annoncé. Chaque configuration ne compte que 3 trajectoires distinctes sur 10 parties : les intervalles portent sur les parties, pas sur les coups. La suite pytest compte 75 tests une fois les sections de la semaine intégrées, relancés par l'intégration continue GitHub à chaque push."
   }
  ],
  "choix": "L'unité statistique est la partie, pas le coup, parce que les coups d'une partie dépendent les uns des autres et que les parties se répètent. Les graines sont les mêmes d'une configuration à l'autre, ce qui apparie les comparaisons. Les réponses hors format seraient comptées à part ; il n'y en a eu aucune, donc la valeur par défaut « coopérer » n'a pas joué.",

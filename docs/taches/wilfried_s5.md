@@ -3,7 +3,7 @@
 **Ta section** : `S5-WILFRIED`, le réplicateur rejoué sur 30 graines (`replicateur_multi_graines`), dans `src/experiences.py`.  
 **Ton test** : `python -m pytest tests/test_experiences.py -k replicateur -rs` : avant ta modification `1 skipped`, après `1 passed`.  
 **Ton commit** : `[Wilfried] Réplicateur rejoué sur 30 graines (S5-W)`.  
-**Relecture de ta pull request** : Assia.  
+**À pousser** : avant la séance du mercredi 2 décembre, directement sur `main`.  
 **Point d'avancement de la semaine** : présenté par Marwane.
 
 ## À quoi sert ta section
@@ -12,15 +12,15 @@ La dynamique du réplicateur part de parts égales et fait croître les stratég
 
 ## Étapes
 
-0. **Avant la séance, en tant que propriétaire du dépôt** : publie la tranche de la semaine, puis préviens le groupe.
+0. **Fait le 1er décembre, en tant que propriétaire du dépôt** : publie la tranche de la semaine, puis préviens le groupe (« merge fait »).
    ```
    git checkout main && git pull && git merge --no-ff prep/s5 && python -m pytest && git push
    ```
    Les sections de la semaine apparaissent alors comme tests ignorés (`skipped`), avec leur raison.
 
-1. Mets-toi à jour et crée ta branche :
+1. Après le message « merge fait », mets-toi à jour :
    ```
-   git checkout main && git pull && git checkout -b wilfried-s5
+   git checkout main && git pull
    ```
 2. Ouvre `src/experiences.py` et cherche `S5-WILFRIED`.
 3. Sélectionne toutes les lignes **entre** `# >>> S5-WILFRIED` et `# <<< S5-WILFRIED`, puis décommente-les : dans VS Code, `Ctrl+/` (clavier AZERTY : `Ctrl+:`), ou menu *Edit > Toggle Line Comment*. Vérifie que l'indentation est intacte.
@@ -31,15 +31,16 @@ La dynamique du réplicateur part de parts égales et fait croître les stratég
    python -m pytest
    ```
    Ton test doit passer de `1 skipped` à `1 passed`, et toute la suite doit rester verte.
-6. Commite à ton nom, pousse et ouvre la pull request vers `main` :
+6. Commite à ton nom et pousse directement sur `main` :
    ```
    git add src/experiences.py
    git commit -m "[Wilfried] Réplicateur rejoué sur 30 graines (S5-W)"
-   git push -u origin wilfried-s5
+   git pull --rebase
+   git push
    ```
-   Sur GitHub, clique sur *Compare & pull request*, demande la relecture à Assia. L'intégration continue relance tous les tests : attends la coche verte avant la fusion.
+   Si `git push` est refusé, quelqu'un a poussé avant toi : relance `git pull --rebase` puis `git push`. L'intégration continue relance tous les tests sur GitHub (onglet *Actions*) : vérifie la coche verte.
 
-**Sans rien installer** : sur la page du dépôt, appuie sur la touche `.` (VS Code s'ouvre dans le navigateur). En bas à gauche, clique sur `main` puis *Create new branch* (`wilfried-s5`) ; fais les étapes 2 à 4 ; dans l'onglet *Source Control*, écris le message de commit, *Commit & Push*, puis *Create Pull Request*. Le résultat des tests s'affiche dans la pull request (onglet *Checks*).
+**Sans rien installer** : sur la page du dépôt, appuie sur la touche `.` (VS Code s'ouvre dans le navigateur). Reste sur `main` ; fais les étapes 2 à 4 ; dans l'onglet *Source Control*, écris le message de commit puis *Commit & Push*. Le résultat des tests s'affiche dans l'onglet *Actions* du dépôt.
 
 ## Ta marge de liberté
 

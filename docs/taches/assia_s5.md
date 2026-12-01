@@ -3,7 +3,7 @@
 **Ta section** : `S5-ASSIA`, l'outil `seuils_actualisation` de l'agent, et son branchement dans `OUTILS`, dans `src/agent_tj_sma.py`.  
 **Ton test** : `python -m pytest tests/test_hors_ligne.py -k "seuils or deux_outils" -rs` : avant ta modification `2 skipped`, après `2 passed`.  
 **Ton commit** : `[Assia] Outil seuils_actualisation branché à l'agent (S5-A)`.  
-**Relecture de ta pull request** : Marwane.  
+**À pousser** : avant la séance du mercredi 2 décembre, directement sur `main`.  
 **Point d'avancement de la semaine** : présenté par Marwane.
 
 ## À quoi sert ta section
@@ -12,9 +12,9 @@ L'agent LangChain répond aux questions chiffrées en appelant des outils, jamai
 
 ## Étapes
 
-1. Mets-toi à jour et crée ta branche :
+1. Après le message « merge fait », mets-toi à jour :
    ```
-   git checkout main && git pull && git checkout -b assia-s5
+   git checkout main && git pull
    ```
 2. Ouvre `src/agent_tj_sma.py` et cherche `S5-ASSIA`.
 3. Sélectionne toutes les lignes **entre** `# >>> S5-ASSIA` et `# <<< S5-ASSIA`, puis décommente-les : dans VS Code, `Ctrl+/` (clavier AZERTY : `Ctrl+:`), ou menu *Edit > Toggle Line Comment*. Vérifie que l'indentation est intacte.
@@ -25,15 +25,16 @@ L'agent LangChain répond aux questions chiffrées en appelant des outils, jamai
    python -m pytest
    ```
    Ton test doit passer de `2 skipped` à `2 passed`, et toute la suite doit rester verte.
-6. Commite à ton nom, pousse et ouvre la pull request vers `main` :
+6. Commite à ton nom et pousse directement sur `main` :
    ```
    git add src/agent_tj_sma.py
    git commit -m "[Assia] Outil seuils_actualisation branché à l'agent (S5-A)"
-   git push -u origin assia-s5
+   git pull --rebase
+   git push
    ```
-   Sur GitHub, clique sur *Compare & pull request*, demande la relecture à Marwane. L'intégration continue relance tous les tests : attends la coche verte avant la fusion.
+   Si `git push` est refusé, quelqu'un a poussé avant toi : relance `git pull --rebase` puis `git push`. L'intégration continue relance tous les tests sur GitHub (onglet *Actions*) : vérifie la coche verte.
 
-**Sans rien installer** : sur la page du dépôt, appuie sur la touche `.` (VS Code s'ouvre dans le navigateur). En bas à gauche, clique sur `main` puis *Create new branch* (`assia-s5`) ; fais les étapes 2 à 4 ; dans l'onglet *Source Control*, écris le message de commit, *Commit & Push*, puis *Create Pull Request*. Le résultat des tests s'affiche dans la pull request (onglet *Checks*).
+**Sans rien installer** : sur la page du dépôt, appuie sur la touche `.` (VS Code s'ouvre dans le navigateur). Reste sur `main` ; fais les étapes 2 à 4 ; dans l'onglet *Source Control*, écris le message de commit puis *Commit & Push*. Le résultat des tests s'affiche dans l'onglet *Actions* du dépôt.
 
 ## Ta marge de liberté
 

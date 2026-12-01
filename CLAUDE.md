@@ -26,7 +26,7 @@ Vocabulaire : `[x]` fait et prouvé (commande ou fichier cité) ; `[ ]` à faire
 
 **Rôles.** S1 à S4 : Wilfried chef de projet et théorie, Assia quant / Python, Marwane développeur de l'agent, Jihane testeuse. Après la rotation de la fin de S4 : Jihane cheffe de projet, Wilfried quant, Assia développeuse de l'agent, Marwane testeur. Wilfried, propriétaire du dépôt, publie chaque tranche.
 
-**Calendrier des tranches (décidé le 30/11/2026).** Trois semaines restantes, numérotées S5, S6, S7 : S5 = séance du mercredi 02/12 (rapporteur Marwane), S6 = 09/12 (Jihane), S7 = 16/12 (Assia), remise vers le 22-23/12. Points d'avancement déjà présentés : S1 (Wilfried), S2 (Assia). Pas de soutenance finale : à chaque séance, un membre présente 10 minutes d'avancement appuyé sur le Gantt.
+**Calendrier des tranches (décidé le 30/11/2026).** Trois semaines restantes, numérotées S5, S6, S7 : S5 = séance du mercredi 02/12 (rapporteur Marwane), S6 = 09/12 (Jihane), S7 = 16/12 (Wilfried : le tour revient à lui, décidé le 01/12), remise vers le 22-23/12. Points d'avancement déjà présentés : S1 (Wilfried), S2 (Assia). Pas de soutenance finale : à chaque séance, un membre présente 10 minutes d'avancement appuyé sur le Gantt.
 
 **Spécification du projet 6 (guide, page 16).**
 
@@ -75,6 +75,7 @@ Barème : mini-comptes rendus 20 %, code et théorie 25 %, agents et expérience
 | Adversaire d'un agent LLM | tit-for-tat | figé |
 | Modèles Ollama | llama3.1 et qwen2.5 | figé |
 | Livraison | trois tranches cumulatives `prep/s5` ⊂ `prep/s6` ⊂ `prep/s7` ; une section par membre et par tranche, avec un test ignoré tant qu'elle est commentée ; tout décommenté = état final | figé (30/11/2026) |
+| Intégration des sections | Wilfried publie chaque tranche et annonce « merge fait » ; chaque membre fait pull → décommenter → test → commit à son nom → `git pull --rebase` → push, directement sur `main` (pas de branche, de PR ni de relecteur) ; le rapporteur dépose les PDF de la semaine sur le Drive du professeur avant la séance | figé (01/12/2026) |
 | Transparence | le chapitre 7 du rapport et `docs/taches/README.md` décrivent le procédé (préparation avec l'aide de l'IA, permise par le module ; intégration par chaque membre) | figé |
 
 ## 6. Arborescence et contrats
@@ -111,14 +112,14 @@ Régénérer : `python tools/build_gantt_realise.py <semaine>`, `python tools/bu
 | Quand | Qui | Action | Preuve |
 |---|---|---|---|
 | avant le 02/12 | Wilfried | fusionner `prep/s5` dans `main` et pousser | CI verte, 4 sections ignorées |
-| semaine S5 | chacun | sa fiche `docs/taches/<prénom>_s5.md` : décommenter, test, commit, PR | test qui passe d'ignoré à réussi |
-| 02/12 | Marwane | présenter `docs/avancement/S5.pdf` | — |
-| avant le 09/12 | Wilfried | fusionner `prep/s6`, pousser | CI verte |
-| semaine S6 | chacun | fiche `_s6.md` | idem |
-| 09/12 | Jihane | présenter `docs/avancement/S6.pdf` et le rapport à 80 % | — |
-| avant le 16/12 | Wilfried | fusionner `prep/s7`, pousser | CI verte |
-| semaine S7 | chacun | fiche `_s7.md` | idem |
-| 16/12 | Assia | présenter `docs/avancement/S7.pdf` | — |
+| avant la séance du 02/12 | chacun | sa fiche `docs/taches/<prénom>_s5.md` : décommenter, test, commit, push sur `main` | test qui passe d'ignoré à réussi |
+| 02/12 | Marwane | déposer `docs/avancement/S5.pdf` sur le Drive du professeur, le présenter | — |
+| jeu. 03/12 | Wilfried | fusionner `prep/s6`, pousser, annoncer « merge fait » | CI verte |
+| 03/12 → mar. 08/12 soir | chacun | fiche `_s6.md` | idem |
+| 09/12 | Jihane | déposer `docs/avancement/S6.pdf` et le rapport à 80 % sur le Drive, les présenter | — |
+| jeu. 10/12 | Wilfried | fusionner `prep/s7`, pousser, annoncer « merge fait » | CI verte |
+| 10/12 → mar. 15/12 soir | chacun | fiche `_s7.md` | idem |
+| 16/12 | Wilfried | déposer `docs/avancement/S7.pdf` et le rapport sur le Drive, les présenter | — |
 | remise | Wilfried | `build_rapport.py --final` (décompte Git réel), `archiver.py` | `projet6_groupe6_remise.zip` |
 
 En cas de conflit sur un fichier binaire lors d'une fusion de tranche (PDF, PNG, xlsx), prendre la version de la tranche (`git checkout --theirs <fichier>`).
@@ -130,7 +131,7 @@ Auto-jeu oublié ; bruit appliqué à un seul joueur ; totaux comparés sur des 
 ## 10. Règles selon l'utilisateur de la session
 
 - **Wilfried** (propriétaire) : français, concis, tranché ; il autorise les opérations Git de préparation sur ce dépôt, mais jamais de fusion de PR ni de push sur `main` sans son accord.
-- **Un autre membre** : identité Git à son nom (`git config user.name`), messages `[Prénom] verbe + objet (id)` ; il suit sa fiche de `docs/taches/`, intègre sa section, lance son test, commite à son nom et ouvre sa PR. Jamais de commit sous le nom d'un autre ; ne pas modifier une section qui n'est pas la sienne.
+- **Un autre membre** : identité Git à son nom (`git config user.name`), messages `[Prénom] verbe + objet (id)` ; il suit sa fiche de `docs/taches/`, intègre sa section, lance son test, commite à son nom et pousse sur `main` (`git pull --rebase` puis `git push`). Jamais de commit sous le nom d'un autre ; ne pas modifier une section qui n'est pas la sienne.
 - **Toute session** : aucun `eval`/`exec` sur une sortie de modèle ; résultats du faux modèle étiquetés « scripté » ; aucun chiffre sans sortie exécutée ; ne pas écrire de lignes d'attribution à une IA dans les commits ni les PR ; demander avant toute action visible par d'autres ou irréversible.
 
 ## 11. Journal
@@ -142,6 +143,8 @@ Auto-jeu oublié ; bruit appliqué à un seul joueur ; totaux comparés sur des 
 - 30/11/2026 : `main` mis à jour (PR #30 d'Assia fusionnée le 18/11). Branche locale `prep/final` : finalisation et vérification complète (voir §7). Le Drive du professeur ne contient que le guide (19 pages) : pas de code du cours. Sur la branche `prep/s7`, les 19 tâches du Gantt sont déjà marquées « Terminé » : c'est une projection, Jihane doit y mettre les semaines réelles.
 
 - 30/11/2026 (soir) : nouveau plan en trois tranches S5, S6, S7 (voir §5, §7, §8). Réorganisation : `docs/explications/`, `docs/taches/`, CI GitHub ; retirés de l'arbre (gardés dans l'historique Git) : `docs/semaines/`, `tools/recuperer.py`, points d'avancement S3 et S4 de l'ancien plan. Trois PDF en double à la racine (guide du professeur, mini-livrables S1 et S2, identiques à `docs/avancement/`) déplacés hors du dépôt dans `Travaux/projet6_hors_depot/`. Ajouts : tests de cohérence des livrables, d'installation et d'archive ; `build_rapport.py --semaine` ; Gantt réel par semaine ; points d'avancement S5 à S7 réécrits (rapporteurs Marwane, Jihane, Assia).
+
+- 01/12/2026 : rapporteur de la semaine 7 : Wilfried (le tour revient à lui après Assia en S2, Marwane en S5 et Jihane en S6). Les membres poussent leur section directement sur `main` (plus de branche, de PR ni de relecteur) : fiches, index des tâches, rapport (§6, §7.1, §7.3, §7.4), `CONVENTIONS.md`, README et points d'avancement S5 et S7 alignés ; le rapporteur dépose les PDF sur le Drive du professeur avant la séance. `prep/s5` (poussée, `main` avancé), `prep/s6` et `prep/s7` reconstruites et revérifiées.
 
 ## 12. Guide du membre
 
@@ -155,10 +158,10 @@ python -m venv .venv && .venv\Scripts\activate
 pip install -r requirements.txt
 python -m pytest -rs
 ```
-Sans installation, tout se fait aussi dans le navigateur : touche `.` sur la page du dépôt (github.dev), et l'intégration continue lance les tests sur ta pull request.
+Sans installation, tout se fait aussi dans le navigateur : touche `.` sur la page du dépôt (github.dev), et l'intégration continue relance les tests à chaque push.
 
-**Chaque semaine** : ouvrir `docs/taches/<prénom>_sX.md` et suivre les étapes (décommenter sa section, lancer son test, commiter à son nom, ouvrir sa PR, la faire relire).
+**Chaque semaine** : ouvrir `docs/taches/<prénom>_sX.md` et suivre les étapes (décommenter sa section, lancer son test, commiter à son nom, pousser sur `main`).
 
 **Lire pour comprendre** : `docs/explications/COMPRENDRE.md`, `CONVENTIONS.md`, `docs/fiche_lecture.pdf`, puis `docs/explications/MATIERE.md` selon les besoins.
 
-**Ce qu'on ne fait jamais** : commiter sous le nom d'un autre, fusionner sa propre PR sans relecture, modifier la section d'un autre, exposer Ollama sur le réseau, exécuter le texte d'un modèle.
+**Ce qu'on ne fait jamais** : commiter sous le nom d'un autre, pousser sans avoir lancé les tests, modifier la section d'un autre, exposer Ollama sur le réseau, exécuter le texte d'un modèle.

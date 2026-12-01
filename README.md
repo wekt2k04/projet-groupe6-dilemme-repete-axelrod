@@ -68,4 +68,4 @@ python tools/archiver.py                             # archive de remise projet6
 
 ## Règles du groupe
 
-Un commit au moins par semaine et par membre, au format `[Prénom] verbe + objet`, jamais sous le nom d'un autre ; chaque contribution passe par une pull request relue, avec l'intégration continue au vert. Un résultat obtenu avec le faux modèle est toujours étiqueté « scripté » ; aucune conclusion n'est tirée d'une seule partie. Aucun `eval` ni `exec` sur un texte de modèle.
+Un commit au moins par semaine et par membre, au format `[Prénom] verbe + objet`, jamais sous le nom d'un autre ; chaque membre pousse sa contribution sur `main` une fois les tests verts, et l'intégration continue les relance à chaque push. Un résultat obtenu avec le faux modèle est toujours étiqueté « scripté » ; aucune conclusion n'est tirée d'une seule partie. Aucun `eval` ni `exec` sur un texte de modèle.
