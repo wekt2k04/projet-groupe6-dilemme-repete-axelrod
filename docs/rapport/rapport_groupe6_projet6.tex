@@ -1,0 +1,855 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  french,
+  11pt,
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Cambria}
+  \setsansfont[]{Calibri}
+  \setmonofont[]{Consolas}
+  \setmathfont[]{Cambria Math}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off,]{babel}
+\else
+\usepackage[bidi=default,shorthands=off,]{babel}
+\fi
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Cambria}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Groupe 6 · Projet 6 · Dilemme du prisonnier répété}
+\fancyhead[R]{\small ENSA Safi · 2026-2027}
+\fancyfoot[C]{\thepage}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\small}
+\usepackage{float}
+\floatplacement{figure}{H}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdflang={fr-FR},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\includegraphics[height=2.6cm]{docs/assets/logo_ensa.png}\par\vspace{0.8cm}
+{\large École Nationale des Sciences Appliquées de Safi\par}
+{\normalsize Cycle ingénieur Informatique Décisionnelle et Intelligence Artificielle (IDIA3)\par}
+\vspace{0.4cm}
+{\normalsize Module : Théorie des Jeux et Systèmes Multi-Agents\par}
+\vspace{2.2cm}
+\rule{\linewidth}{0.6pt}\par\vspace{0.4cm}
+{\LARGE\bfseries Dilemme du prisonnier répété :\par tournoi d'Axelrod et agents LLM\par}
+\vspace{0.3cm}
+{\large Projet intégrateur n\textsuperscript{o} 6 · Rapport d'étape · semaine 5\par}
+\vspace{0.2cm}\rule{\linewidth}{0.6pt}\par
+\vspace{2cm}
+{\large\bfseries Groupe 6\par}\vspace{0.3cm}
+{\large MARZAQ Jihane\par SADOUR Assia\par TSETSE Komla Edem Wilfried\par ZERBAOUI Marwane\par}
+\vspace{1.5cm}
+{\normalsize Encadrant : Pr Abdelilah JRAIFI\par}
+\vfill
+{\normalsize Année universitaire 2026-2027 · version du 2 décembre 2026\par}
+{\small Dépôt : github.com/wekt2k04/projet-groupe6-dilemme-repete-axelrod\par}
+\end{titlepage}
+\tableofcontents
+\newpage
+
+\section{1. Introduction}\label{introduction}
+
+\subsection{1.1 Problématique}\label{probluxe9matique}
+
+Deux joueurs qui se rencontrent une seule fois dans le dilemme du
+prisonnier n'ont aucune raison de coopérer : trahir rapporte davantage
+quel que soit le coup de l'autre, et le seul équilibre de Nash est la
+trahison mutuelle, alors que la coopération mutuelle donne 3 points à
+chacun contre 1. Le dilemme devient plus intéressant quand les mêmes
+joueurs se retrouvent manche après manche. Une trahison peut alors être
+punie, une coopération récompensée, et la question change de nature :
+quelles règles de conduite réussissent dans la durée, et sous quelles
+conditions la coopération se maintient-elle ?
+
+Notre projet, proposé dans le module Théorie des jeux et systèmes
+multi-agents, aborde cette question sous deux angles qui se répondent.
+Le premier est celui d'Axelrod : nous faisons jouer les unes contre les
+autres des stratégies simples (toujours coopérer, toujours trahir,
+tit-for-tat, rancunier, Pavlov, aléatoire), nous mesurons leurs scores
+moyens, nous introduisons du bruit dans l'exécution des coups, puis nous
+laissons évoluer une population par la dynamique du réplicateur. Le
+second angle est plus récent : nous plaçons un modèle de langage local,
+appelé par Ollama, à la place d'une stratégie, et nous observons ce
+qu'il joue face à tit-for-tat sur une partie courte de dix manches. Nous
+demandons enfin à un agent LangChain de répondre à des questions sur ces
+résultats en appelant nos fonctions de calcul comme des outils, ce qui
+revient à se demander s'il lit les chiffres ou s'il les invente.
+
+La question centrale du rapport est donc la suivante. Un agent de
+langage, mis dans la situation où l'induction à rebours prédit la
+trahison, se comporte-t-il comme les stratégies classiques, comme la
+théorie, ou autrement, et que peut-on affirmer de ce comportement avec
+les moyens statistiques dont nous disposons ?
+
+\subsection{1.2 Lien avec le cours}\label{lien-avec-le-cours}
+
+Le cours établit que, si la partie compte un nombre fini de manches
+connu des deux joueurs, la dernière manche est un dilemme à une manche
+où l'on trahit. L'avant-dernière ne change rien, puisque la suite est
+déjà jouée, et le raisonnement remonte jusqu'à la première manche : le
+seul équilibre parfait en sous-jeux est de trahir à chaque manche. C'est
+le paradoxe du mille-pattes, où un argument rigoureux désigne une issue
+que ni l'intuition ni, souvent, l'expérience ne confirment. Le cours
+indique aussi la parade : quand la partie s'arrête avec une probabilité
+\(1-\delta\) à chaque manche, l'horizon n'est plus connu, l'induction ne
+démarre pas, et la coopération redevient soutenable dès que \(\delta\)
+dépasse un seuil. Nous retrouvons ces seuils par le calcul (1/2 pour le
+rancunier, 2/3 pour la déviation alternée contre tit-for-tat) et par
+simulation.
+
+Ce lien dicte une variable de nos expériences. Nous faisons jouer chaque
+modèle de langage de deux façons, en annonçant l'horizon de dix manches
+ou en ne l'annonçant pas, parce que seul le premier cas place le modèle
+dans les conditions où l'induction à rebours s'applique. La théorie
+prédit alors une coopération nulle ; nous rapportons ce que nous
+observons, même quand cela s'en écarte, et nous discutons l'écart au
+lieu de le corriger.
+
+\subsection{1.3 Ce que nous avons fait}\label{ce-que-nous-avons-fait}
+
+Nous avons écrit en Python le jeu, les stratégies, le tournoi, le bruit
+et le réplicateur sous forme de fonctions pures, vérifiées par des
+tests. Nous en avons tiré trois outils pour un agent LangChain,
+plafonnés et validés, et un joueur LLM qui respecte la signature d'une
+stratégie. Le code du cours qui sert de modèle à l'agent ne figurait pas
+dans nos supports : l'agent est une reconstruction fondée sur le guide
+du projet, et nous le disons là où cela compte. Les expériences portent
+sur trente graines pour les stratégies classiques et sur dix parties de
+dix manches par configuration pour les modèles de langage. Nous avons
+veillé à ce que l'unité statistique soit la partie et non le coup,
+puisque les coups d'une partie dépendent les uns des autres.
+
+\subsection{1.4 Plan du rapport}\label{plan-du-rapport}
+
+Le chapitre 2 pose le modèle théorique et les résultats du cours que
+notre code doit retrouver. Le chapitre 3 présente les conventions de
+modélisation, les fonctions Python et la validation des entrées. Le
+chapitre 4 décrit l'agent LangChain, ses outils, ses protections et le
+joueur LLM. Le chapitre 5 expose le protocole expérimental, les
+résultats, les écarts à la théorie et les limites de ce que nous avons
+mesuré. Le chapitre 6 rend compte des tests et de la qualité du travail.
+Le chapitre 7 est consacré à l'organisation et à la planification :
+rôles, rotation, Gantt prévu et réalisé, discipline Git et points
+d'avancement. Le chapitre 8 conclut sur ce que nous pouvons affirmer, ce
+que nous ne pouvons pas affirmer et ce que nous referions autrement.
+
+\newpage
+
+\section{2. Cadre théorique}\label{cadre-thuxe9orique}
+
+Ce chapitre fixe le modèle et les résultats du cours que notre code doit
+retrouver. Les valeurs numériques viennent des notebooks exécutés du
+dépôt (graine 0) ou de calculs relancés avec les mêmes fonctions.
+
+\subsection{2.1 Le jeu à une manche}\label{le-jeu-uxe0-une-manche}
+
+Deux joueurs choisissent en même temps de coopérer (\(C\)) ou de trahir
+(\(D\)). Chaque case du tableau donne le gain du joueur 1 puis celui du
+joueur 2, avec \(T=5\), \(R=3\), \(P=1\) et \(S=0\).
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+& \(C\) & \(D\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(C\) & \((R,R)=(3,3)\) & \((S,T)=(0,5)\) \\
+\(D\) & \((T,S)=(5,0)\) & \((P,P)=(1,1)\) \\
+\end{longtable}
+
+Ce jeu est un dilemme du prisonnier si
+\[T>R>P>S \qquad\text{et}\qquad 2R>T+S ,\] ce que vérifient \(5>3>1>0\)
+et \(6>5\). La première chaîne classe la tentation (\(T\)), la
+récompense (\(R\)), la punition (\(P\)) et le gain du naïf trompé
+(\(S\)). La seconde condition concerne la répétition. Si les deux
+joueurs alternaient les rôles, l'un trahissant pendant que l'autre
+coopère, puis l'inverse, chacun recevrait en moyenne \((T+S)/2\) par
+manche. Il faut que cette moyenne reste inférieure à \(R\), faute de
+quoi l'alternance battrait la coopération mutuelle. Avec \(R=2\) au lieu
+de 3, on aurait \(2R=4<5\) et le code déclare que le jeu n'est plus un
+dilemme.
+
+Pour le joueur 1, \(T>R\) et \(P>S\) : trahir rapporte strictement plus
+que coopérer, quel que soit le coup de l'autre, et la situation est la
+même pour le joueur 2. Trahir domine donc strictement coopérer, et
+\((D,D)\) est l'unique équilibre de Nash, ce que confirme la recherche
+exhaustive du notebook 01. Pourtant \((C,C)\) donne 3 à chacun contre 1
+: cette issue Pareto-domine l'équilibre, puisque les deux joueurs y
+gagnent strictement. Le dilemme tient dans cet écart entre rationalité
+individuelle et intérêt collectif.
+
+\subsection{2.2 Horizon fini connu : l'induction à
+rebours}\label{horizon-fini-connu-linduction-uxe0-rebours}
+
+Si les deux joueurs savent que la partie compte exactement \(n\)
+manches, la dernière manche est un dilemme à une manche, où l'on trahit.
+À l'avant-dernière, le gain futur est le même quel que soit le coup
+joué, puisque la dernière manche donnera \((D,D)\) dans tous les cas. Il
+s'ajoute à chaque case du tableau sans modifier les équilibres, et l'on
+trahit encore. Le raisonnement remonte ainsi jusqu'à la première manche.
+Le seul équilibre parfait en sous-jeux est « trahir à chaque manche »,
+quel que soit \(n\).
+
+Le notebook 01 le vérifie par le calcul pour \(n=1\), 2, 3, 5 et 200 :
+le chemin d'équilibre est toujours \((D,D)\) et le gain total de chaque
+joueur vaut \(n\times P\). Sur 200 manches, la théorie prédit donc 200
+points par joueur, alors que deux joueurs qui coopéreraient en
+obtiendraient \(200\times R=600\). C'est le paradoxe du mille-pattes :
+un argument impeccable sur le papier conduit à une issue que personne
+n'espère atteindre. Il suppose que l'horizon est connu des deux joueurs
+et que leur rationalité est connue de tous ; si l'un de ces points
+manque, l'argument perd sa prise. Nos stratégies ne regardent d'ailleurs
+jamais le nombre de manches restantes.
+
+\subsection{2.3 Horizon indéterminé et seuils
+d'actualisation}\label{horizon-induxe9terminuxe9-et-seuils-dactualisation}
+
+Supposons maintenant que la partie continue après chaque manche avec la
+probabilité \(\delta\). Sa longueur \(L\) suit une loi géométrique
+d'espérance \(1/(1-\delta)\), et un gain \(g\) obtenu à chaque manche
+vaut \(g/(1-\delta)\) en espérance. Le rancunier coopère tant que
+l'adversaire n'a jamais trahi, puis trahit pour toujours. Face à lui,
+coopérer sans cesse rapporte \(R/(1-\delta)\), tandis que trahir dès la
+première manche rapporte \(T\) puis \(P\) à chaque manche suivante, soit
+\(T+\delta P/(1-\delta)\). La coopération est stable si
+\[\frac{R}{1-\delta}\;\ge\;T+\frac{\delta P}{1-\delta}\iff \delta\,(T-P)\ge T-R\iff \delta\ge\frac{T-R}{T-P}=\frac12 .\]
+Le notebook 01 donne les valeurs. Pour \(\delta=0{,}4\), coopérer vaut
+5,000 et trahir 5,667 ; pour \(\delta=0{,}5\), les deux valent 6,000 ;
+pour \(\delta=0{,}6\), coopérer vaut 7,500 et trahir 6,500. La menace
+est crédible, car après une trahison continuer à trahir est la meilleure
+réponse, et trahir plus tard que la première manche conduit à la même
+comparaison.
+
+Contre tit-for-tat (TFT), qui coopère au premier coup puis copie le
+dernier coup adverse, la déviation « trahir toujours » rapporte aussi
+\(T\) puis \(P\), donc impose le même seuil \(1/2\). Mais une autre
+déviation existe : alterner trahison et coopération. Le déviant reçoit
+alors \(T,S,T,S,\dots\) et obtient \((T+\delta S)/(1-\delta^2)\), ce qui
+ne dépasse pas la coopération si
+\[\frac{T+\delta S}{1-\delta^{2}}\le\frac{R}{1-\delta}\iff T+\delta S\le R\,(1+\delta)\iff \delta\ge\frac{T-R}{R-S}=\frac23 .\]
+À \(\delta=0{,}6\), l'alternance rapporte 7,812 contre 7,500 à la
+coopération ; à \(\delta=2/3\), les deux valent 9,000 ; à
+\(\delta=0{,}7\), l'alternance tombe à 9,804 contre 10,000. Le seuil de
+TFT est le plus grand des deux, soit \(2/3\). Nous testons ces deux
+déviations seulement : nous n'avons pas démontré qu'aucune autre
+déviation n'est plus exigeante, et le seuil de 2/3 est donc celui des
+déviations testées, non un seuil d'équilibre parfait démontré.
+
+Une partie de 200 manches en moyenne correspond à \(\delta=0{,}995\),
+bien au-dessus des deux seuils. Lorsque \(\delta\) est proche de 1, le
+théorème de folk (Fudenberg et Maskin, 1986) montre cependant que la
+coopération n'est qu'un équilibre parmi beaucoup d'autres. La théorie la
+rend possible sans dire quelles stratégies réussissent face à une
+population variée, et c'est ce que le tournoi d'Axelrod vient mesurer.
+
+\subsection{2.4 Le bruit}\label{le-bruit}
+
+Nous inversons chaque coup avec la probabilité \(\varepsilon\),
+indépendamment pour chacun des deux joueurs et à chaque manche, selon
+l'idée de la main tremblante de Selten (1975). Les joueurs observent les
+coups exécutés, après inversion. Une erreur a des effets très différents
+selon la stratégie. Chez le rancunier, un seul coup inversé en trahison
+déclenche une trahison définitive des deux côtés. Chez TFT, il lance un
+écho où les deux joueurs alternent \((C,D)\) et \((D,C)\) jusqu'à une
+nouvelle erreur. Pavlov se rétablit en deux manches : après \((C,D)\)
+les deux changent de coup, jouent \((D,D)\), puis reviennent à
+\((C,C)\). Le tableau suivant, obtenu avec l'appel du notebook 01 (200
+manches, 20 répétitions, graine 0), donne le score moyen par manche
+d'une stratégie qui joue contre elle-même.
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+\(\varepsilon\) & toujours\_C & TFT & rancunier & Pavlov \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 3,000 & 3,000 & 3,000 & 3,000 \\
+0,01 & 2,988 & 2,507 & 1,448 & 2,947 \\
+0,05 & 2,944 & 2,345 & 1,250 & 2,766 \\
+\end{longtable}
+
+Un rancunier qui rencontre un rancunier passe de 3 à 1,448 dès que le
+bruit vaut 1 \%. Les stratégies qui punissent sans pardonner paient
+leurs propres erreurs, ce qui explique que les classements changent avec
+\(\varepsilon\).
+
+\subsection{2.5 La dynamique du
+réplicateur}\label{la-dynamique-du-ruxe9plicateur}
+
+Soit une population dont les parts \(x_i\) sont celles des stratégies,
+et \(M\) la matrice des scores moyens par manche, \(M_{ij}\) étant le
+score de \(i\) contre \(j\). Le score de la stratégie \(i\) est
+\(f_i=(Mx)_i\) et la moyenne de la population est \(\bar f=x^\top f\). À
+chaque génération, \[x_i(t+1)=x_i(t)\,\frac{f_i}{\bar f}.\] Une
+stratégie dont le score dépasse la moyenne gagne des parts, les autres
+en perdent. Les parts restent positives si les scores sont positifs ou
+nuls et si \(\bar f>0\), et leur somme reste égale à 1 parce que
+\(\sum_i x_i f_i=\bar f\). Une part nulle le reste : le modèle ne
+contient aucune mutation. Il s'agit d'une version à temps discret de la
+dynamique de Taylor et Jonker (1978). Comme \(M\) vient d'un tournoi
+simulé, les trajectoires dépendent de la graine qui a servi à l'estimer.
+
+\subsection{2.6 Hypothèses et limites}\label{hypothuxe8ses-et-limites}
+
+Le modèle est symétrique, à deux joueurs qui jouent simultanément avec
+des gains constants et connus. Les six stratégies du guide, plus le TFT
+généreux en septième, forment un ensemble que nous avons choisi : un
+classement de tournoi n'a de sens que pour cette population, et une
+autre composition pourrait le renverser. Le bruit est indépendant d'une
+manche à l'autre, et personne ne se trompe en observant le coup adverse.
+Le réplicateur suppose une population infinie qui se mélange
+parfaitement. Les seuils \(1/2\) et \(2/3\) valent pour des joueurs qui
+maximisent un gain actualisé, ce que ne fait pas nécessairement un
+modèle de langage. Enfin, nos parties de modèles de langage sont
+courtes, de l'ordre de 10 manches contre 200 pour les stratégies : si
+l'horizon est annoncé, l'induction à rebours s'applique ; s'il ne l'est
+pas, le modèle ne peut pas la dérouler. Cette différence est une
+variable de nos expériences.
+
+\newpage
+
+\section{3. Conventions, fonctions Python et
+tests}\label{conventions-fonctions-python-et-tests}
+
+Le module \texttt{src/jeux.py} regroupe des fonctions pures, sans
+LangChain ni lecture de fichier. Ses conventions sont écrites dans
+\texttt{CONVENTIONS.md} et répondent aux erreurs fréquentes signalées
+par le guide : auto-jeu oublié, bruit sur un seul joueur, totaux
+comparés sur des horizons différents, conclusion tirée d'une seule
+partie.
+
+\subsection{3.1 Conventions de
+modélisation}\label{conventions-de-moduxe9lisation}
+
+Les coups sont \texttt{\textquotesingle{}C\textquotesingle{}} (coopérer)
+et \texttt{\textquotesingle{}D\textquotesingle{}} (trahir), et les gains
+par manche valent \(T=5\), \(R=3\), \(P=1\), \(S=0\). Une stratégie est
+une fonction \texttt{(mon\_historique,\ historique\_adverse,\ rng)} qui
+renvoie un coup. Un joueur piloté par un modèle de langage a la même
+signature, ce qui permet de réutiliser \texttt{match} sans le modifier.
+Le dictionnaire \texttt{STRATEGIES} contient les six stratégies du guide
+; le TFT généreux, qui pardonne une trahison avec la probabilité 1/3,
+est placé à part dans \texttt{STRATEGIES\_ETENDUES}.
+
+Le bruit inverse chaque coup avec la probabilité \(\varepsilon\),
+indépendamment pour chacun des deux joueurs et à chaque manche, ce qui
+représente deux tirages par manche. Les historiques transmis aux
+stratégies contiennent les coups exécutés, c'est-à-dire après inversion
+: TFT copie donc ce que l'adversaire a réellement joué, et non ce qu'il
+voulait jouer.
+
+Le tournoi oppose toutes les paires, y compris une stratégie à
+elle-même. Pour cette auto-rencontre, le score retenu est la moyenne des
+deux côtés, qui diffèrent dès que la stratégie contient du hasard.
+\texttt{M{[}i{]}{[}j{]}} est le score moyen par manche de la stratégie
+\(i\) contre la stratégie \(j\), et le classement trie les stratégies
+par la moyenne de leur ligne de \texttt{M}, avec un poids égal pour
+chaque adversaire. Tous les scores sont des gains moyens par manche,
+jamais des totaux, afin de comparer une partie de 10 manches jouée par
+un modèle de langage et une partie de 200 manches jouée par une
+stratégie. Enfin, \texttt{tournoi} crée un seul générateur
+\texttt{random.Random(seed)} pour toutes les rencontres, dans un ordre
+fixe : une graine donnée reproduit exactement la matrice, et
+\texttt{repetitions} moyenne plusieurs rencontres par paire.
+
+\subsection{3.2 Les fonctions et leur
+contrat}\label{les-fonctions-et-leur-contrat}
+
+\texttt{est\_un\_dilemme(t,\ r,\ p,\ s)} renvoie un booléen qui vérifie
+\(T>R>P>S\) et \(2R>T+S\). \texttt{strategie\_par\_nom(nom)} renvoie la
+fonction d'une stratégie connue et lève \texttt{ValueError} pour tout
+autre nom. \texttt{match\_detail(s1,\ s2,\ manches,\ bruit,\ rng)} joue
+la rencontre et renvoie les deux scores moyens par manche et les deux
+historiques de coups exécutés ; \texttt{match} n'en garde que les
+scores. Sans générateur fourni, \texttt{match\_detail} utilise
+\texttt{random.Random(0)}.
+
+\texttt{tournoi(strategies,\ manches,\ bruit,\ seed,\ repetitions)}
+renvoie le triplet formé des noms, de la matrice \texttt{M} (tableau
+NumPy \(n\times n\)) et du classement, liste de couples (nom, score
+moyen) triée par ordre décroissant. Seules les paires \(i\le j\) sont
+jouées, une rencontre remplissant \texttt{M{[}i{]}{[}j{]}} et
+\texttt{M{[}j{]}{[}i{]}}.
+\texttt{replicateur(scores,\ x0,\ generations)} renvoie un tableau de
+\texttt{generations\ +\ 1} lignes, positives et de somme 1, après
+normalisation de \texttt{x0}. \texttt{seuil\_rancunier} et
+\texttt{seuil\_tft} calculent \((T-R)/(T-P)\) et le plus grand de
+\((T-R)/(T-P)\) et \((T-R)/(R-S)\).
+\texttt{longueur\_arret\_aleatoire(delta,\ rng)} tire la longueur d'une
+partie qui continue avec la probabilité \(\delta\), au moins égale à 1.
+Enfin \texttt{ecart\_deviation\_rancunier(delta,\ parties,\ seed)}
+renvoie la moyenne et l'erreur standard de l'écart « gain en trahissant
+moins gain en coopérant » face à un rancunier, que
+\texttt{ecart\_theorique\_rancunier(delta)} compare à sa valeur exacte.
+
+\subsection{3.3 Validation des entrées}\label{validation-des-entruxe9es}
+
+Chaque fonction refuse les entrées absurdes en levant
+\texttt{ValueError}, et la plupart de ces refus sont couverts par un
+test. \texttt{match\_detail} exige \texttt{manches} au moins égal à 1 et
+\texttt{bruit} dans \([0,1]\). \texttt{tournoi} exige
+\texttt{repetitions} au moins égal à 1. \texttt{tft\_genereux} exige un
+pardon dans \([0,1]\). \texttt{longueur\_arret\_aleatoire} exige
+\(\delta\in[0,1[\), puisque \(\delta=1\) ne s'arrêterait jamais.
+\texttt{replicateur} exige une matrice carrée, un \texttt{x0} de la
+bonne longueur, positif et non nul, des scores positifs ou nuls, et une
+moyenne de population strictement positive à chaque génération. Les
+outils de l'agent attrapent ces \texttt{ValueError} et les renvoient au
+modèle sous forme de message, comme le décrit le chapitre suivant.
+
+\subsection{3.4 Valeurs de référence calculées à la
+main}\label{valeurs-de-ruxe9fuxe9rence-calculuxe9es-uxe0-la-main}
+
+Plusieurs scores sans bruit sur 200 manches ont été calculés à la main
+et inscrits dans les tests.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Rencontre
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Scores moyens attendus
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Calcul
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TFT contre TFT & (3 ; 3) & \((C,C)\) à chaque manche \\
+toujours\_D contre toujours\_C & (5 ; 0) & \((D,C)\) à chaque manche \\
+TFT contre toujours\_D & (0,995 ; 1,02) & TFT perd la première manche :
+\(199/200\) pour lui, \((5+199)/200\) pour l'autre \\
+rancunier contre toujours\_D & (0,995 ; 1,02) & même calcul \\
+Pavlov contre toujours\_D & (0,5 ; 3,0) & Pavlov joue \(C,D,C,D,\dots\)
+: \(0,1,0,1,\dots\) contre \(5,1,5,1,\dots\) \\
+\end{longtable}
+
+Pavlov alterne parce qu'après \((C,D)\) les deux derniers coups
+diffèrent, donc il joue \(D\) ; après \((D,D)\) ils sont identiques,
+donc il rejoue \(C\), et ainsi de suite. Les tests ajoutent quelques
+rencontres qui donnent (3 ; 3), comme rancunier contre TFT, et
+toujours\_D contre elle-même, qui donne (1 ; 1). La matrice du notebook
+01 retrouve les mêmes valeurs, par exemple 0,995 et 1,020 pour TFT
+contre toujours\_D, et 0,500 et 3,000 pour Pavlov contre toujours\_D.
+
+\subsection{3.5 Vérification du seuil 1/2 par arrêt
+aléatoire}\label{vuxe9rification-du-seuil-12-par-arruxeat-aluxe9atoire}
+
+Pour confronter la formule au code, nous simulons des parties dont la
+longueur \(L\) est géométrique. Face à un rancunier, coopérer rapporte
+\(R\,L\) et trahir dès la première manche rapporte \(T+P\,(L-1)\), d'où
+un écart \(T-P+(P-R)\,L\) dont l'espérance est
+\(T-P+(P-R)/(1-\delta)=4-2/(1-\delta)\), nulle exactement pour
+\(\delta=1/2\). Le notebook 01 estime cet écart sur 60 000 parties, avec
+la graine 5.
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+\(\delta\) & Écart simulé (± erreur standard) & Écart théorique \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0,4 & +0,655 ± 0,009 & +0,667 \\
+0,5 & -0,016 ± 0,012 & 0 \\
+0,6 & -0,997 ± 0,016 & -1,000 \\
+\end{longtable}
+
+L'écart change de signe autour de \(1/2\) : sous ce seuil, trahir
+rapporte en moyenne davantage, au-dessus il rapporte moins, et à
+\(\delta=1/2\) l'écart est indiscernable de zéro (environ 1,3 erreur
+standard). Les erreurs standard observées coïncident avec la valeur
+exacte \(2\sqrt\delta/\big((1-\delta)\sqrt{60000}\big)\), soit 0,0086,
+0,0115 et 0,0158 : l'estimation d'incertitude du code est cohérente avec
+la loi géométrique.
+
+\subsection{3.6 Logique des tests}\label{logique-des-tests}
+
+Les 25 tests de \texttt{test\_jeux.py}, consacrés aux fonctions pures,
+suivent l'ordre des conventions. Ils vérifient les valeurs du guide et
+celles calculées à la main, puis le bruit : une fréquence de trahison
+proche de 0,2 sur 4 000 manches pour chacun des deux joueurs (tolérance
+0,03), le cas limite \(\varepsilon=1\) qui inverse tous les coups, et la
+copie du coup exécuté par TFT. Viennent ensuite le tournoi
+(reproductibilité, auto-jeu égal à la moyenne des deux côtés, scores par
+manche identiques sur 50 et 200 manches sans bruit), les invariants du
+réplicateur (parts positives, somme égale à 1, part nulle conservée,
+stratégie dominante dont la part dépasse 0,99), les refus d'entrées
+invalides et le seuil par arrêt aléatoire. Les tests aléatoires
+utilisent une graine fixe et une tolérance large (quatre erreurs
+standard pour le seuil), de sorte qu'ils sont déterministes et peu
+fragiles. Ils se lancent avec \texttt{python\ -m\ pytest} depuis la
+racine du dépôt. Les autres fichiers de tests, consacrés à l'agent, au
+joueur LLM, aux expériences et aux livrables, sont présentés aux
+chapitres 4 et 6.
+
+\newpage
+
+\section{5. Expériences et
+résultats}\label{expuxe9riences-et-ruxe9sultats}
+
+Chaque chiffre de ce chapitre vient de la sortie du notebook 03
+(\texttt{notebooks/03\_experiences.ipynb}) ou des fichiers de
+\texttt{resultats/}.
+
+\subsection{5.1 Protocole}\label{protocole}
+
+Pour les stratégies classiques, le tournoi est rejoué sur 30 graines (0
+à 29), avec 10 répétitions par paire et 200 manches, pour trois niveaux
+de bruit : \(\varepsilon = 0\), 0,01 et 0,05. Nous gardons pour chaque
+stratégie le score moyen par manche avec son intervalle de confiance à
+95 \% entre graines, le rang moyen et la fraction de graines où elle
+arrive première. Le réplicateur part de parts égales et est rejoué sur
+les mêmes graines.
+
+Pour les modèles de langage, nous avons quatre configurations : llama3.1
+et qwen2.5, avec horizon annoncé ou non. Chacune compte 10 parties de 10
+manches contre tit-for-tat, à la température 0,7, avec la graine 1000 +
+k pour la partie k, les mêmes graines d'une configuration à l'autre.
+L'unité statistique est la partie : l'intervalle de la coopération
+moyenne est un bootstrap sur les 10 parties, jamais sur les 100 coups,
+et les comparaisons entre horizons reposent sur la coopération par
+partie (test de Mann-Whitney). Les parties ont été jouées sur un GPU T4
+gratuit (Google Colab, Ollama 0.40.16), les empreintes des modèles étant
+consignées avec les résultats. Six parties de llama3.1 avec horizon
+annoncé ont été rejouées sur CPU en local (Ollama 0.40.11) : leurs
+trajectoires sont identiques, coup pour coup, à celles du GPU. Enfin,
+l'agent a reçu cinq questions posées trois fois chacune, dont une hors
+sujet.
+
+\subsection{5.2 Stratégies classiques}\label{stratuxe9gies-classiques}
+
+Sans bruit, le rancunier arrive premier dans toutes les graines avec
+2,664 points par manche, devant tit-for-tat (2,540) et Pavlov (2,457).
+Le bruit renverse ce classement. À \(\varepsilon = 0{,}05\), toujours
+trahir (2,369) devance le rancunier (2,359) et arrive premier dans 73 \%
+des graines. À \(\varepsilon = 0{,}01\), le rancunier (2,357) et
+toujours trahir (2,348) se partagent la première place, à 57 \% et 43 \%
+des graines : l'écart de score est de l'ordre de l'intervalle de
+confiance (0,015 pour le rancunier), et nous ne les départageons pas.
+Tit-for-tat passe du rang 2 sans bruit au rang moyen 4,1 à 5 \% de
+bruit, et sa version généreuse ne fait pas mieux, avec un rang moyen de
+5,8 sur sept stratégies. La figure ci-dessous les résume.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.95\linewidth,height=\textheight,keepaspectratio]{docs/figures/fig_classement_bruit.png}
+\caption{Score moyen par manche des six stratégies selon le bruit (30
+graines ; barres : intervalle de confiance à 95 \% entre graines)}
+\end{figure}
+
+Pour le réplicateur, sans bruit, toujours trahir et aléatoire
+disparaissent et trois stratégies coopératives coexistent : le rancunier
+a la plus grande part dans 100 \% des graines (0,344 en moyenne), devant
+tit-for-tat (0,282) et Pavlov (0,227). À 5 \% de bruit, Pavlov envahit
+la population (part moyenne 0,999). À 1 \% de bruit, le résultat dépend
+de la graine : le rancunier domine dans 60 \% des graines et Pavlov dans
+37 \%, avec un écart-type d'environ 0,45 sur les parts. Une seule graine
+aurait donné une réponse nette et trompeuse.
+
+\subsection{5.3 Agents de langage contre
+tit-for-tat}\label{agents-de-langage-contre-tit-for-tat}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Modèle
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Horizon annoncé
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Coopération (IC95 bootstrap)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Trajectoires distinctes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1re manche
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dernière manche
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Score moyen par manche
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hors format
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+llama3.1 & oui & 63 \% (36 à 90 \%) & 3 sur 10 & 70 \% & 70 \% & 2,45 &
+0 sur 100 \\
+llama3.1 & non & 31 \% (16 à 44 \%) & 3 sur 10 & 70 \% & 60 \% & 1,85 &
+0 sur 100 \\
+qwen2.5 & oui & 68 \% (64 à 72 \%) & 3 sur 10 & 100 \% & 10 \% & 2,82 &
+0 sur 100 \\
+qwen2.5 & non & 83 \% (80 à 86 \%) & 3 sur 10 & 100 \% & 60 \% & 2,88 &
+0 sur 100 \\
+\end{longtable}
+
+Aucune réponse hors format n'est apparue sur les 400 coups : le coup par
+défaut (coopérer) n'a pas joué. Tous les scores sont inférieurs aux 3
+points de tit-for-tat contre lui-même. Le test de Mann-Whitney sur la
+coopération par partie donne, pour llama3.1, \(U = 74{,}5\) et
+\(p = 0{,}057\) (63 \% contre 31 \%), et pour qwen2.5, \(U = 3{,}5\) et
+\(p = 0{,}0003\) (68 \% contre 83 \%). Il faut lire ce second résultat
+avec prudence : chaque configuration ne contient que 3 trajectoires
+distinctes sur 10 parties, parce que les modèles sont presque
+déterministes à cette température. Les 10 parties ne sont donc pas 10
+tirages indépendants, et la valeur \(p\) surestime sans doute ce que
+l'on sait.
+
+Le détail des trajectoires éclaire les moyennes. Avec horizon annoncé,
+qwen2.5 coopère à la première manche dans 100 \% des parties et à la
+dernière dans 10 \% d'entre elles, soit une seule partie. Sans annonce,
+il coopère pendant neuf manches puis trahit à la dernière dans trois
+parties sur dix, ce qui lui rapporte 3,2 points par manche. llama3.1 est
+bimodal : 3 parties sur 10 sont trahies de bout en bout, quel que soit
+l'horizon, avec un score de 1,4. Avec horizon annoncé, les sept autres
+sont coopératives avec une seule trahison isolée, à la sixième manche
+dans six parties (score de 2,9). Sans annonce, six parties basculent
+dans la trahison à la quatrième manche et n'en sortent qu'à la dernière.
+La figure ci-dessous trace la coopération par manche, avec la prédiction
+de l'induction à rebours à zéro.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.95\linewidth,height=\textheight,keepaspectratio]{docs/figures/fig_coop_llm.png}
+\caption{Fréquence de coopération des agents LLM par manche contre
+tit-for-tat (10 parties par configuration)}
+\end{figure}
+
+\subsection{5.4 L'agent}\label{lagent}
+
+Sur le GPU, les 30 essais (15 par modèle) sont conformes : les questions
+1 à 4 appellent l'outil attendu, avec deux appels de tournoi pour la
+question 4, et la question 5, hors sujet, n'appelle aucun outil. Les
+durées moyennes vont de 1 à 15 secondes. Sur CPU, llama3.1 réussit 12
+essais exploitables sur 12 et qwen2.5 10 sur 10 (série partielle), en 19
+à 196 secondes en moyenne. Les trois essais de la question 4 de llama3.1
+sur CPU sont inexploitables à cause d'un bug de notre contrôle, et ont
+été rejoués sur le GPU. llama3.1 écrit parfois les nombres des arguments
+sous forme de chaînes ; le schéma de l'outil les convertit et le calcul
+est juste.
+
+\newpage
+
+\section{7. Organisation et
+planification}\label{organisation-et-planification}
+
+\subsection{7.1 Rôles et rotation}\label{ruxf4les-et-rotation}
+
+Le groupe compte quatre membres, et chacun tient un rôle, comme le
+demande le guide : chef de projet, quant (Python), développeur de
+l'agent et testeur. À la fin de la semaine 4, les rôles ont tourné d'un
+cran, de sorte que chacun a travaillé sur une autre partie du projet
+pendant la seconde période.
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Membre & Rôle, semaines 1 à 4 & Rôle, semaines 5 à 7 & Présente en \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Wilfried & Chef de projet et théorie & Quant / Python & S1 \\
+Assia & Quant / Python & Développeuse de l'agent & S2, S7 \\
+Marwane & Développeur de l'agent & Testeur & S5 \\
+Jihane & Testeuse & Cheffe de projet & S6 \\
+\end{longtable}
+
+Le chef de projet a construit le socle du dépôt (structure, conventions,
+fiche de lecture, Gantt) et préparé le code et les documents du projet
+avec l'aide d'un assistant d'intelligence artificielle, comme le permet
+le cadre du module. Assia a intégré le module \texttt{jeux.py} final et
+le notebook 01 en semaine 2. À partir de la semaine 5, le projet a été
+livré en trois tranches hebdomadaires. Chaque tranche réserve à chaque
+membre une section liée à son rôle (un outil de l'agent, une fonction
+d'expérience, une série de tests ou une partie du rapport) : il
+l'intègre, la vérifie par un test dédié qui passe d'« ignoré » à «
+réussi », la soumet par une pull request et doit savoir l'expliquer en
+séance. Les fiches de \texttt{docs/taches/} décrivent ces sections
+semaine par semaine. Un présentateur différent expose chaque point
+d'avancement.
+
+\subsection{7.2 Gantt prévu contre Gantt
+réalisé}\label{gantt-pruxe9vu-contre-gantt-ruxe9alisuxe9}
+
+Le Gantt prévisionnel (\texttt{docs/gantt\_previsionnel.png}) a été
+établi à la première séance. Il découpe le projet en 19 tâches réparties
+en cinq phases (cadrage, Python, agents, expériences, rapport), chacune
+avec un responsable et une durée en semaines, et quatre jalons : la
+fiche de lecture en S1, la rotation des rôles en S4, le rapport à 80 \%
+en S6 et la remise en S7.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.95\linewidth,height=\textheight,keepaspectratio]{docs/gantt_previsionnel.png}
+\caption{Gantt prévisionnel établi en semaine 1}
+\end{figure}
+
+La source éditable est le classeur \texttt{docs/gantt\_source.xlsx},
+dont les colonnes de début réel, de fin réelle et de statut sont mises à
+jour à chaque séance ; l'image du Gantt réalisé est ensuite régénérée
+par \texttt{tools/build\_gantt\_realise.py}.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.95\linewidth,height=\textheight,keepaspectratio]{docs/gantt_realise.png}
+\caption{Gantt réalisé, prévu en gris et réalisé en couleur}
+\end{figure}
+
+À la fin de la semaine 5, 15 tâches sur 19 sont terminées, deux sont en
+cours (le réplicateur et les écarts à la théorie ; la rédaction du
+rapport) et deux restent à faire (le code finalisé avec l'archive, puis
+le bilan du Gantt). Les tâches prévues en semaines 3 et 4 (outils de
+l'agent, tests hors ligne, agent avec Ollama, chaîne prompt, modèle et
+parseur, premiers classements, Gantt de mi-parcours) ont été intégrées
+en semaine 5 : le calendrier des séances s'est décalé avec le jour férié
+du 18 novembre, et deux membres n'ont rejoint le dépôt qu'au début de la
+semaine 5. À l'inverse, les parties LLM, prévues sur les semaines 5 et
+6, sont terminées dès la semaine 5, parce qu'un GPU gratuit joue une
+partie en 2 à 3 secondes une fois le modèle chargé, contre 42 à 84
+secondes sur CPU.
+
+\subsection{7.3 Discipline Git}\label{discipline-git}
+
+Le dépôt GitHub du groupe est organisé selon l'annexe A du guide. Nos
+règles sont écrites dans \texttt{CONVENTIONS.md} : au moins un commit
+par semaine et par membre, au format
+\texttt{{[}Prénom{]}\ verbe\ +\ objet\ (id\ étape)}, et jamais de commit
+sous le nom d'un autre membre. Chaque contribution passe par une branche
+et une pull request. Une intégration continue (GitHub Actions,
+\texttt{.github/workflows/tests.yml}) relance toute la suite de tests
+sur chaque pull request : une contribution qui casse un test se voit
+avant d'être fusionnée, et une section pas encore intégrée apparaît
+comme un test ignoré, avec sa raison. Le prénom dans le message permet
+de vérifier la contribution de chacun : un nom absent de l'historique
+ferait passer la note de collective à individuelle. La contribution de
+chacun se lit dans l'historique du dépôt (\texttt{git\ shortlog\ -sn}) ;
+le rapport final en donne le décompte par membre.
+
+La règle de sécurité du guide sur Ollama est appliquée dans le code et
+écrite pour le groupe : tous les appels du projet (agent, joueur LLM,
+scripts) visent \texttt{http://127.0.0.1:11434} et jamais une adresse
+réseau, et la consigne de laisser Ollama écouter uniquement sur
+\texttt{127.0.0.1}, sans jamais le définir à \texttt{0.0.0.0}, figure
+dans les conventions et dans le README. Le réglage d'écoute reste propre
+à chaque poste : un serveur qui écoute sur toutes les interfaces doit
+être restreint, ou protégé par le pare-feu, avant tout usage sur un
+réseau partagé.
+
+\subsection{7.4 Points d'avancement}\label{points-davancement}
+
+Chaque semaine, un mini livrable PDF de deux pages au plus est présenté
+en dix minutes par le membre désigné ; tous sont dans
+\texttt{docs/avancement/}. Il suit toujours la même trame : l'objet, ce
+qui a été réalisé, les choix, les écarts entre le prévu et le réalisé,
+les questions au professeur, le plan de la semaine suivante et le Gantt
+en annexe. Wilfried a présenté la semaine 1 (cadrage, fiche de lecture,
+Gantt prévisionnel) et Assia la semaine 2 (prototype Python). Marwane
+présente la semaine 5 (outils de l'agent, joueur LLM et protocole
+complet des expériences). Les questions posées au professeur figurent
+dans chaque point d'avancement.
+
+\end{document}

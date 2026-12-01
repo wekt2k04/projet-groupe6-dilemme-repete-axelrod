@@ -32,6 +32,6 @@ git push
 - GitHub : <identifiant>
 - Rôle S1 à S4 : <rôle proposé dans CLAUDE.md, ou celui convenu en séance>
 - Rôle S5 à S7 : <rôle après la rotation>
-- Ce que je fais en S2 (une phrase) : <...>
+- Ma section de la semaine (une phrase) : <voir ta fiche dans docs/taches/>
 - Une notion du projet que je sais déjà expliquer (une phrase) : <...>
 ```

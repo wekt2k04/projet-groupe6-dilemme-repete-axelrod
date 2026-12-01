@@ -58,7 +58,20 @@ AVANCEMENT = {
     "Formules, hypothèses, seuils δ (1/2 et 2/3)": (1, 2, "Terminé"),
     "jeux.py : match, tournoi, réplicateur": (1, 2, "Terminé"),
     "Notebook 01 : retrouver les résultats du cours": (2, 2, "Terminé"),
-    "Tests pytest et seuil δ par Monte-Carlo": (2, 2, "En cours"),
+    "Tests pytest et seuil δ par Monte-Carlo": (2, 3, "Terminé"),
+    "Outils @tool tournoi_axelrod et replicateur": (3, 3, "Terminé"),
+    "Tests hors ligne (faux modèle scripté)": (3, 3, "Terminé"),
+    "Agent LangChain avec Ollama (verbose=True)": (4, 4, "Terminé"),
+    "Chaîne prompt | modèle | parseur, format CHOIX": (4, 4, "Terminé"),
+    "Premiers classements selon ε, TFT généreux": (4, 4, "Terminé"),
+    "Gantt mis à jour (mi-parcours)": (4, 4, "Terminé"),
+    "Protocole complet, graines, tableaux": (5, 5, "Terminé"),
+    "Parties LLM : 10 x 10 manches, 2 modèles": (5, 5, "Terminé"),
+    "Réplicateur et écarts à la théorie": (5, 5, "Terminé"),
+    "Prompts, parseur CHOIX, scripts d'expérience": (5, 5, "Terminé"),
+    "Rédaction du rapport (80 % en S6)": (5, 7, "Terminé"),
+    "Code finalisé, archive zippée": (6, 7, "Terminé"),
+    "Gantt réalisé et bilan": (7, 7, "Terminé"),
 }
 
 

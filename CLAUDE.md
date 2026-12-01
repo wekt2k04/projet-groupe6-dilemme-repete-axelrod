@@ -6,27 +6,27 @@ Fichier de pilotage : ce qui est fait, ce qui reste, qui le fait, avec quelles c
 
 | Tu es… | Lis dans cet ordre |
 |---|---|
-| Membre du groupe qui ouvre le dépôt | §12 « Guide du membre », puis `docs/COMPRENDRE.md`, puis l'étape de §8 qui te concerne |
+| Membre du groupe qui ouvre le dépôt | ta fiche de la semaine dans `docs/taches/` (`<prénom>_sX.md`), puis `docs/explications/COMPRENDRE.md` |
 | Une session d'IA (quel que soit le membre qui la lance) | §2 en entier, puis §10 (règles selon l'utilisateur de la session) |
 
 ## 2. Reprise d'une session en 6 gestes
 
 0. Identifier l'utilisateur (lui demander son prénom s'il ne l'a pas donné) : identité Git et accord avant de pousser en dépendent (§10).
-1. Lire ce fichier, puis `docs/COMPRENDRE.md` et `CONVENTIONS.md`.
-2. Installer (`pip install -r requirements.txt`) et lancer `python -m pytest` à la racine. Sur `main` à l'état S1 : **8 tests verts** (`tests/test_jeux.py`). Sinon, corriger avant tout.
+1. Lire ce fichier, puis `docs/explications/COMPRENDRE.md`, `CONVENTIONS.md` et `docs/taches/README.md`.
+2. Installer (`pip install -r requirements.txt`) et lancer `python -m pytest -rs` à la racine. Les sections pas encore intégrées apparaissent comme tests ignorés (`skipped`), avec leur raison ; aucun test ne doit échouer.
 3. Lire §7 (état) et §8 (plan) ; reprendre à la première case non cochée.
 4. Ne rien faire de visible par d'autres (push, PR, invitation, message) sans l'accord de l'utilisateur.
 5. Avant de terminer : mettre à jour §7 et §11.
 
-Vocabulaire : `[x]` fait et prouvé (commande ou fichier cité) ; `[ ]` à faire ; **scripté** : sortie du faux modèle, ne prouve que la mécanique ; **non vérifié** : écrit, jamais exécuté ; **proposé** : choix non validé ; **figé** : décidé. Sources de vérité par ordre de priorité : tests, `CONVENTIONS.md`, ce fichier, `README.md`, `docs/`.
+Vocabulaire : `[x]` fait et prouvé (commande ou fichier cité) ; `[ ]` à faire ; **scripté** : sortie du faux modèle, ne prouve que la mécanique ; **section** : bloc préparé et commenté, encadré par `>>> SN-PRÉNOM` et `<<< SN-PRÉNOM`, que le membre indiqué intègre (fiche dans `docs/taches/`). Sources de vérité par ordre de priorité : tests, `CONVENTIONS.md`, ce fichier, `README.md`, `docs/`.
 
 ## 3. Contexte et spécification
 
-**Équipe.** Quatre membres : MARZAQ Jihane (`jihane-marzaq`), SADOUR Assia (`as7ia`), TSETSE Komla Edem Wilfried (`wekt2k04`, propriétaire du dépôt), ZERBAOUI Marwane (`MarwaneZe`). Cycle ingénieur IDIA3, ENSA Safi, 2026-2027. Module : Théorie des Jeux et Systèmes Multi-Agents, Pr Abdelilah JRAIFI. Dépôt : `github.com/wekt2k04/projet-groupe6-dilemme-repete-axelrod` (privé).
+**Équipe.** Quatre membres : MARZAQ Jihane (`jihane-marzaq`), SADOUR Assia (`as7ia`), TSETSE Komla Edem Wilfried (`wekt2k04`, propriétaire du dépôt), ZERBAOUI Marwane (`MarwaneZe`). Cycle ingénieur IDIA3, ENSA Safi, 2026-2027. Module : Théorie des Jeux et Systèmes Multi-Agents, Pr Abdelilah JRAIFI. Dépôt : `github.com/wekt2k04/projet-groupe6-dilemme-repete-axelrod` (public).
 
-**Rôles S1 à S4** (proposition, à valider en séance) : Wilfried chef de projet et théorie ; Assia quant / Python ; Marwane développeur de l'agent ; Jihane testeuse. **Rotation à la fin de la S4** : Jihane cheffe de projet, Wilfried quant, Assia développeuse de l'agent, Marwane testeur. Présentateurs : S1 Wilfried, S2 Assia, S3 Marwane, S4 Jihane, S5 Wilfried, S6 Assia, S7 Marwane.
+**Rôles.** S1 à S4 : Wilfried chef de projet et théorie, Assia quant / Python, Marwane développeur de l'agent, Jihane testeuse. Après la rotation de la fin de S4 : Jihane cheffe de projet, Wilfried quant, Assia développeuse de l'agent, Marwane testeur. Wilfried, propriétaire du dépôt, publie chaque tranche.
 
-**Calendrier.** Une séance par semaine à partir du 11/11/2026 (S2 18/11, S3 25/11, S4 02/12, S5 09/12, S6 16/12, S7 23/12), indicatif ; le 18/11 est férié au Maroc, la S2 est probablement déplacée. Pas de soutenance finale : à chaque début de séance, un membre présente 10 minutes d'avancement appuyé sur le Gantt, avec un livrable concret.
+**Calendrier des tranches (décidé le 30/11/2026).** Trois semaines restantes, numérotées S5, S6, S7 : S5 = séance du mercredi 02/12 (rapporteur Marwane), S6 = 09/12 (Jihane), S7 = 16/12 (Assia), remise vers le 22-23/12. Points d'avancement déjà présentés : S1 (Wilfried), S2 (Assia). Pas de soutenance finale : à chaque séance, un membre présente 10 minutes d'avancement appuyé sur le Gantt.
 
 **Spécification du projet 6 (guide, page 16).**
 
@@ -70,62 +70,58 @@ Barème : mini-comptes rendus 20 %, code et théorie 25 %, agents et expérience
 | Auto-jeu | une stratégie joue contre elle-même ; score = moyenne des deux côtés | figé (`CONVENTIONS.md`) |
 | Bruit | indépendant pour chaque joueur et chaque coup ; les historiques contiennent les coups exécutés | figé |
 | Scores | gains moyens par manche, jamais de totaux | figé |
-| Seuil de TFT | 2/3 (déviation alternée T,S,T,S) ; seuil du rancunier 1/2 | figé, vérifié par calcul ; Monte-Carlo pour le rancunier |
-| Emplacement de l'agent | `src/agent_tj_sma.py` (l'annexe A du guide le place à la racine) | proposé |
-| Code du cours | absent de nos supports : l'agent est reconstruit d'après le guide | **à trancher** (le demander au professeur) |
-| Adversaire d'un agent LLM | stratégie classique (TFT en priorité) ; LLM contre LLM en option | proposé, question posée au professeur |
-| Modèles Ollama | llama3.1 et qwen2.5 | proposé |
-| Rôles et rotation | voir §3 | proposé, à valider en séance |
+| Seuil de TFT | 2/3 (déviation alternée T,S,T,S) ; seuil du rancunier 1/2 | figé, vérifié par calcul et par simulation |
+| Code du cours | absent des supports et du Drive du professeur (le Drive ne contient que le guide) : agent reconstruit d'après le guide, question posée dans le point d'avancement S5 | figé tant que le professeur ne transmet rien |
+| Adversaire d'un agent LLM | tit-for-tat | figé |
+| Modèles Ollama | llama3.1 et qwen2.5 | figé |
+| Livraison | trois tranches cumulatives `prep/s5` ⊂ `prep/s6` ⊂ `prep/s7` ; une section par membre et par tranche, avec un test ignoré tant qu'elle est commentée ; tout décommenté = état final | figé (30/11/2026) |
+| Transparence | le chapitre 7 du rapport et `docs/taches/README.md` décrivent le procédé (préparation avec l'aide de l'IA, permise par le module ; intégration par chaque membre) | figé |
 
 ## 6. Arborescence et contrats
 
-| Chemin | Contenu | État |
-|---|---|---|
-| `src/jeux.py` | S1 : prototype (six stratégies, `match`, `tournoi`, `replicateur`, `seuil_rancunier`, `match_arret_aleatoire`) | fait, 8 tests |
-| `src/experiences.py`, `src/agent_tj_sma.py` | protocoles ; outils et agent | à faire (S3 à S5) |
-| `tests/` | `test_jeux.py` ; `test_hors_ligne.py` (faux modèle « scripté ») | S1 fait ; le reste à faire |
-| `notebooks/` | `01_theorie_prototype`, `02_outils_agent`, `03_experiences` | à faire |
-| `docs/fiche_lecture.pdf` (+ `.md`) | fiche de 2 pages | fait |
-| `docs/gantt_previsionnel.png`, `gantt_realise.png`, `gantt_source.xlsx` | Gantt, grilles prévue et réalisée | fait (S1) |
-| `docs/avancement/` | points d'avancement PDF (`SN.pdf`) et leurs sources `sources/SN.json` | S1 fait |
-| `docs/MATIERE.md`, `docs/COMPRENDRE.md` | le cours expliqué ; le projet expliqué à l'équipe | faits |
-| `docs/membres/` | premier commit de chaque membre | modèle fait |
-| `tools/` | `build_gantt.py`, `build_gantt_realise.py`, `build_avancement.py` | faits |
-| `CONVENTIONS.md`, `README.md`, `requirements.txt`, `pytest.ini` | conventions, installation | faits |
+| Chemin | Contenu |
+|---|---|
+| `src/` | `jeux.py` (fonctions pures), `experiences.py` (multi-graines, statistiques par partie, meilleure réponse contre TFT), `agent_tj_sma.py` (3 outils `@tool`, agent), `joueur_llm.py`, `controles_agent.py`, `modele_scripte.py` |
+| `tests/` | 88 tests : `test_jeux` 25, `test_hors_ligne` 16, `test_joueur_llm` 16, `test_controles_agent` 6, `test_experiences` 13, `test_livrables` 7, `test_installation` 4, `test_outils` 1 |
+| `notebooks/` | 00 Colab, 01 théorie, 02 outils, 03 expériences (exécutés) |
+| `scripts/`, `resultats/` | parties LLM et essais de l'agent ; leurs résultats JSONL |
+| `docs/rapport/` | chapitres 01 à 08 (Markdown), PDF et source LaTeX (`tools/build_rapport.py`) |
+| `docs/avancement/` | points d'avancement S1, S2, S5, S6, S7 et leurs sources JSON |
+| `docs/taches/` | index et 12 fiches `<prénom>_sX.md` |
+| `docs/explications/` | `COMPRENDRE.md` (le projet), `MATIERE.md` (le cours) |
+| `docs/` (racine) | fiche de lecture, Gantt prévisionnel, Gantt réalisé et sa source xlsx (annexe A du guide), figures, fiches membres |
+| `tools/` | `build_gantt.py`, `build_gantt_realise.py`, `build_avancement.py` (Playwright), `build_rapport.py` (pandoc + xelatex), `archiver.py` |
+| `.github/workflows/tests.yml` | intégration continue : `pytest -rs` sur chaque push et chaque PR |
 
-Contrats actuels de `src/jeux.py` : `match(s1, s2, manches=200, bruit=0.0, rng=None) -> (score1, score2)` ; `tournoi(strategies=None, manches=200, bruit=0.0, seed=42, repetitions=1) -> (noms, M, classement)` (la graine par défaut passe à 0 en S2, conformément au guide) ; `replicateur(M, x0, generations) -> trajectoire` ; `seuil_rancunier() = 0,5`.
+Contrats : `match(s1, s2, manches=200, bruit=0.0, rng=None) -> (score1, score2)` ; `tournoi(strategies=None, manches=200, bruit=0.0, seed=0, repetitions=1) -> (noms, M, classement)` ; `replicateur(M, x0, generations) -> trajectoire` ; `meilleure_reponse_sequence(adversaire, manches) -> (suite, score, nb_suites)` ; `creer_archive(sortie) -> fichiers`.
 
-Régénérer les documents : `python tools/build_gantt.py`, `python tools/build_gantt_realise.py <semaine>`, `python tools/build_avancement.py <semaine>`, `pandoc docs/fiche_lecture.md -o docs/fiche_lecture.pdf --pdf-engine=xelatex`.
+Régénérer : `python tools/build_gantt_realise.py <semaine>`, `python tools/build_avancement.py <semaine>`, `python tools/build_rapport.py --semaine <N> --date "<date>"` ou `--final`, `python tools/archiver.py`.
 
-## 7. État (S1, 12/11/2026)
+## 7. État (30/11/2026)
 
-- [x] Dépôt privé créé ; invitations (droit d'écriture) envoyées à `as7ia`, `jihane-marzaq`, `MarwaneZe` ; acceptation en attente.
-- [x] Prototype `src/jeux.py` et 8 tests : `python -m pytest` donne 8 passed.
-- [x] Fiche de lecture (2 pages), Gantt prévisionnel et source xlsx, point d'avancement S1 (4 pages : garde, 2 pages, annexe), `COMPRENDRE.md`, `MATIERE.md`.
-- [x] Ollama sur le poste de Wilfried, restreint à 127.0.0.1 ; modèles llama3.1 et qwen2.5 téléchargés.
-- [ ] Installation d'Ollama et premier commit nominatif chez Assia, Jihane et Marwane.
-- Non vérifié : aucune partie LLM n'a été jouée. Scripté : rien pour l'instant.
+- [x] `main` = état S2 (PR #30 d'Assia, 18/11). Ancien plan (`prep/s2` à `prep/s7`, `prep/passation`) remplacé ; sauvegardes locales `ancien/prep-*` sur le poste de Wilfried.
+- [x] État final vérifié sur `prep/final` (local) : 88 tests verts, notebooks réexécutés sans erreur et identiques, partie LLM rejouée sur CPU identique au GPU, rapport final PDF, archive.
+- [x] Tranches `prep/s5`, `prep/s6`, `prep/s7` construites : chaque section commentée laisse la suite verte (tests ignorés) ; la séquence publication → intégration des 4 sections → tranche suivante a été simulée jusqu'au bout, et l'état final obtenu est identique à `prep/final`.
+- [ ] S5 (02/12) : sections S5-WILFRIED, S5-ASSIA, S5-MARWANE, S5-JIHANE à intégrer ; Jihane et Marwane acceptent d'abord l'invitation et créent leur fiche membre.
+- [ ] S6 (09/12), S7 (16/12) : publier la tranche, puis intégration des sections ; en S7, `python tools/build_rapport.py --final` puis `python tools/archiver.py` sur `main`.
+- Ollama du poste de Wilfried : écoute sur `::` (réglage laissé tel quel à sa demande) ; le code n'appelle que `127.0.0.1`.
 
-## 8. Plan en étapes atomiques
+## 8. Plan
 
-Chaque étape : identifiant, responsable (casquette S1 à S4, puis après rotation), commande ou fichier, preuve, repli.
+| Quand | Qui | Action | Preuve |
+|---|---|---|---|
+| avant le 02/12 | Wilfried | fusionner `prep/s5` dans `main` et pousser | CI verte, 4 sections ignorées |
+| semaine S5 | chacun | sa fiche `docs/taches/<prénom>_s5.md` : décommenter, test, commit, PR | test qui passe d'ignoré à réussi |
+| 02/12 | Marwane | présenter `docs/avancement/S5.pdf` | — |
+| avant le 09/12 | Wilfried | fusionner `prep/s6`, pousser | CI verte |
+| semaine S6 | chacun | fiche `_s6.md` | idem |
+| 09/12 | Jihane | présenter `docs/avancement/S6.pdf` et le rapport à 80 % | — |
+| avant le 16/12 | Wilfried | fusionner `prep/s7`, pousser | CI verte |
+| semaine S7 | chacun | fiche `_s7.md` | idem |
+| 16/12 | Assia | présenter `docs/avancement/S7.pdf` | — |
+| remise | Wilfried | `build_rapport.py --final` (décompte Git réel), `archiver.py` | `projet6_groupe6_remise.zip` |
 
-| Id | Qui | Étape | Preuve | Repli |
-|---|---|---|---|---|
-| S1-01 | tous | accepter l'invitation, créer `docs/membres/<prénom>.md`, premier commit | `git log` montre le prénom | modèle dans `docs/membres/README.md` |
-| S1-02 | Marwane | `ollama pull llama3.1`, vérifier `ollama list`, Ollama sur 127.0.0.1 | sortie `ollama list` | utiliser le poste de Wilfried |
-| S2-01 | Assia | `src/jeux.py` complété (validations, TFT généreux, seuils) | tests verts | prototype S1 |
-| S2-02 | Wilfried | notebook `01_theorie_prototype` : retrouver les résultats du cours | notebook exécuté | formules à la main |
-| S2-03 | Jihane | tests du seuil δ par arrêt aléatoire | `pytest` vert | marge de tolérance plus large |
-| S3-01 | Marwane | outils `tournoi_axelrod` et `replicateur` avec `.invoke()` | sortie JSON | appel direct des fonctions |
-| S3-02 | Jihane | `tests/test_hors_ligne.py` : outils et boucle avec faux modèle « scripté » | tests verts | tests des outils seuls |
-| S4-01 | Marwane | agent testé : faux modèle (scripté) puis Ollama avec `verbose=True` | trace de l'agent | faux modèle seul, à signaler |
-| S4-02 | Jihane | premières expériences (classement selon ε, TFT généreux) | tableau | une seule valeur de ε |
-| S4-03 | Wilfried | Gantt prévu contre réalisé, rotation | `docs/gantt_realise.png` | tableau texte |
-| S5-01 | Marwane (testeur) | protocole complet : 10 parties de 10 manches × (horizon annoncé ou non) × 2 modèles | `resultats/` | réduire à un modèle, à signaler |
-| S5-02 | Wilfried (quant) | notebook `03_experiences`, réplicateur, écarts à la théorie | notebook exécuté | tableaux CSV |
-| S6-01 | Jihane (cheffe) | rapport à 80 % avec Gantt | `docs/rapport/` | plan détaillé |
-| S7-01 | tous | rapport final, archive zippée, bilan du Gantt | archive | rapport PDF seul |
+En cas de conflit sur un fichier binaire lors d'une fusion de tranche (PDF, PNG, xlsx), prendre la version de la tranche (`git checkout --theirs <fichier>`).
 
 ## 9. Pièges
 
@@ -133,17 +129,23 @@ Auto-jeu oublié ; bruit appliqué à un seul joueur ; totaux comparés sur des 
 
 ## 10. Règles selon l'utilisateur de la session
 
-- **Wilfried** (propriétaire) : français, concis, tranché ; il autorise les opérations Git de préparation sur ce dépôt, mais jamais de fusion de PR ni de push sur `main` après le premier commit sans son accord.
-- **Un autre membre** : identité Git à son nom (`git config user.name`), messages `[Prénom] verbe + objet (id étape)` ; il récupère ses fichiers depuis la branche de la semaine (`git checkout origin/prep/sN -- <fichiers>`), les exécute chez lui, les commite à son nom et ouvre sa PR. Jamais de commit sous le nom d'un autre.
+- **Wilfried** (propriétaire) : français, concis, tranché ; il autorise les opérations Git de préparation sur ce dépôt, mais jamais de fusion de PR ni de push sur `main` sans son accord.
+- **Un autre membre** : identité Git à son nom (`git config user.name`), messages `[Prénom] verbe + objet (id)` ; il suit sa fiche de `docs/taches/`, intègre sa section, lance son test, commite à son nom et ouvre sa PR. Jamais de commit sous le nom d'un autre ; ne pas modifier une section qui n'est pas la sienne.
 - **Toute session** : aucun `eval`/`exec` sur une sortie de modèle ; résultats du faux modèle étiquetés « scripté » ; aucun chiffre sans sortie exécutée ; ne pas écrire de lignes d'attribution à une IA dans les commits ni les PR ; demander avant toute action visible par d'autres ou irréversible.
 
 ## 11. Journal
 
 - 12/11/2026 : socle S1 : structure, conventions, prototype `jeux.py` (8 tests), fiche de lecture, Gantt, point d'avancement S1, `COMPRENDRE.md`, `MATIERE.md`. Dépôt privé créé, trois invitations envoyées. Ollama restreint à 127.0.0.1, llama3.1 et qwen2.5 téléchargés.
 
+- 12/11/2026 : préparation des branches `prep/s2` à `prep/s7` (voir §7). Découvertes : un bug de notre propre contrôle d'essai (`round` sur une chaîne) a masqué trois essais ; llama3.1 écrit des nombres en chaînes (l'outil les convertit) ; les modèles sont quasi déterministes (3 trajectoires distinctes sur 10 parties) ; les parties CPU et GPU de mêmes graines coïncident ; Colab lié à un dépôt privé exigerait un accès à tous les dépôts privés : non accordé, résultats rapatriés sous forme compacte.
+
+- 30/11/2026 : `main` mis à jour (PR #30 d'Assia fusionnée le 18/11). Branche locale `prep/final` : finalisation et vérification complète (voir §7). Le Drive du professeur ne contient que le guide (19 pages) : pas de code du cours. Sur la branche `prep/s7`, les 19 tâches du Gantt sont déjà marquées « Terminé » : c'est une projection, Jihane doit y mettre les semaines réelles.
+
+- 30/11/2026 (soir) : nouveau plan en trois tranches S5, S6, S7 (voir §5, §7, §8). Réorganisation : `docs/explications/`, `docs/taches/`, CI GitHub ; retirés de l'arbre (gardés dans l'historique Git) : `docs/semaines/`, `tools/recuperer.py`, points d'avancement S3 et S4 de l'ancien plan. Trois PDF en double à la racine (guide du professeur, mini-livrables S1 et S2, identiques à `docs/avancement/`) déplacés hors du dépôt dans `Travaux/projet6_hors_depot/`. Ajouts : tests de cohérence des livrables, d'installation et d'archive ; `build_rapport.py --semaine` ; Gantt réel par semaine ; points d'avancement S5 à S7 réécrits (rapporteurs Marwane, Jihane, Assia).
+
 ## 12. Guide du membre
 
-**Ce qui compte pour la note** : au moins un commit par semaine à ton nom (`[Prénom] verbe + objet`), comprendre tout le code, présenter ton point d'avancement quand c'est ton tour, aucune conclusion tirée d'une seule exécution.
+**Ce qui compte pour la note** : au moins un commit par semaine à ton nom (`[Prénom] verbe + objet`), comprendre tout le code, savoir expliquer ta section, présenter le point d'avancement quand c'est ton tour, aucune conclusion tirée d'une seule exécution.
 
 **Installer une fois.**
 ```
@@ -151,14 +153,12 @@ git clone https://github.com/wekt2k04/projet-groupe6-dilemme-repete-axelrod.git
 cd projet-groupe6-dilemme-repete-axelrod
 python -m venv .venv && .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pytest
+python -m pytest -rs
 ```
-Pour les agents : installer Ollama, vérifier qu'il n'écoute que sur 127.0.0.1, puis `ollama pull llama3.1` et `ollama pull qwen2.5`.
+Sans installation, tout se fait aussi dans le navigateur : touche `.` sur la page du dépôt (github.dev), et l'intégration continue lance les tests sur ta pull request.
 
-**Lire pour comprendre, dans cet ordre** : `docs/COMPRENDRE.md`, `CONVENTIONS.md`, `docs/fiche_lecture.pdf`, puis `docs/MATIERE.md` selon les besoins.
+**Chaque semaine** : ouvrir `docs/taches/<prénom>_sX.md` et suivre les étapes (décommenter sa section, lancer son test, commiter à son nom, ouvrir sa PR, la faire relire).
 
-**Premier commit (2 minutes)** : accepter l'invitation GitHub, créer `docs/membres/<prénom>.md` d'après le modèle de `docs/membres/README.md`, le commiter avec le message `[Prénom] Ajout de ma fiche membre`.
+**Lire pour comprendre** : `docs/explications/COMPRENDRE.md`, `CONVENTIONS.md`, `docs/fiche_lecture.pdf`, puis `docs/explications/MATIERE.md` selon les besoins.
 
-**Chaque semaine** : ouvrir `docs/semaines/SN.md` sur la branche `prep/sN`, récupérer tes fichiers, les exécuter chez toi, commiter à ton nom, ouvrir ta PR, la faire relire par un autre membre.
-
-**Ce qu'on ne fait jamais** : commiter sous le nom d'un autre, fusionner sa propre PR sans relecture, pousser directement sur `main`, exposer Ollama sur le réseau, exécuter le texte d'un modèle.
+**Ce qu'on ne fait jamais** : commiter sous le nom d'un autre, fusionner sa propre PR sans relecture, modifier la section d'un autre, exposer Ollama sur le réseau, exécuter le texte d'un modèle.

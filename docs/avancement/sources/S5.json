@@ -1,0 +1,69 @@
+{
+ "semaine": 5,
+ "titre_livrable": "Mini-livrable de la semaine 5 : outils de l'agent, joueur LLM et protocole complet",
+ "date": "2 décembre 2026",
+ "membres": [
+  "TSETSE Komla Edem Wilfried (IDIA3)",
+  "SADOUR Assia (IDIA3)",
+  "MARZAQ Jihane",
+  "ZERBAOUI Marwane"
+ ],
+ "objet": "Le projet n° 6 compare des stratégies classiques du dilemme du prisonnier répété et des agents LLM locaux. La semaine 5 intègre la première tranche du projet : les outils @tool de l'agent et le joueur LLM, prévus en semaines 3 et 4, puis le protocole complet : tournois sur 30 graines avec intervalles de confiance, dynamique du réplicateur, et 10 parties de 10 manches par configuration (deux modèles Ollama, horizon annoncé ou non) contre tit-for-tat.",
+ "realise": [
+  {
+   "titre": "2.1 Organisation de l'équipe",
+   "texte": "Les rôles ont tourné à la fin de la semaine 4. Le point d'avancement est présenté par Marwane. Chaque membre intègre une section de la tranche, liée à son rôle, vérifiée par un test dédié et soumise par une pull request (docs/taches/).",
+   "table": [
+    [
+     "Membre",
+     "Rôle (semaines 5 à 7)",
+     "Section intégrée en semaine 5"
+    ],
+    [
+     "Marwane",
+     "Testeur",
+     "tests du joueur LLM : format CHOIX, réponses hors format comptées à part, aucun texte de modèle exécuté"
+    ],
+    [
+     "Wilfried",
+     "Quant / Python",
+     "réplicateur rejoué sur 30 graines (experiences.py)"
+    ],
+    [
+     "Assia",
+     "Développeuse de l'agent",
+     "outil seuils_actualisation branché à l'agent"
+    ],
+    [
+     "Jihane",
+     "Cheffe de projet",
+     "rôles et rotation dans le rapport, cohérents avec le Gantt"
+    ]
+   ]
+  },
+  {
+   "titre": "2.2 Outils de l'agent et joueur LLM",
+   "texte": "Trois outils @tool à types annotés, sortie JSON et paramètres plafonnés (tournoi_axelrod, replicateur, seuils_actualisation) fonctionnent seuls avec invoke() et dans la boucle de l'agent avec un faux modèle étiqueté « scripté ». Avec Ollama (llama3.1 et qwen2.5, verbose=True), l'agent appelle l'outil attendu dans les 30 essais sur GPU (5 questions, 3 essais, 2 modèles). Le joueur LLM suit la chaîne prompt | modèle | parseur du TP6 et répond par une ligne CHOIX : COOPERER ou CHOIX : TRAHIR ; une réponse sans cette ligne reçoit le coup par défaut et est comptée à part."
+  },
+  {
+   "titre": "2.3 Stratégies classiques sur 30 graines",
+   "texte": "Le tournoi est rejoué sur 30 graines (10 répétitions par paire, 200 manches). Sans bruit, le rancunier est premier dans 100 % des graines (2,664 points par manche), devant TFT (2,540). À ε = 0,05, toujours trahir (2,369) devance le rancunier (2,359) et il est premier dans 73 % des graines ; à ε = 0,01, le rancunier (2,357) et toujours trahir (2,348) se partagent la première place (57 % et 43 %). TFT passe du rang 2 au rang moyen 4,1 à ε = 0,05, et le TFT généreux ne fait pas mieux (5,8 sur sept). Pour le réplicateur à parts égales, le rancunier a la plus grande part sans bruit (part moyenne 0,344), Pavlov envahit la population à ε = 0,05 (0,999), et à ε = 0,01 le résultat dépend de la graine (rancunier en tête dans 60 % des graines, Pavlov dans 37 %)."
+  },
+  {
+   "titre": "2.4 Agents LLM contre TFT",
+   "texte": "Les 4 configurations ont été jouées (10 parties de 10 manches, température 0,7, une graine par partie) sur un GPU T4 gratuit (Colab, Ollama 0.40.16, empreintes des modèles consignées) ; des parties rejouées sur CPU donnent exactement les mêmes trajectoires. Aucune réponse hors format sur les 400 coups. La coopération moyenne par partie est de 63 % pour llama3.1 avec horizon annoncé (IC95 bootstrap 36 à 90 %) et de 31 % sans annonce, de 68 % et 83 % pour qwen2.5, là où l'induction à rebours prédit 0 % avec horizon annoncé. Chaque configuration ne compte que 3 trajectoires distinctes sur 10 parties : les intervalles portent sur les parties, pas sur les coups. La suite pytest compte 75 tests une fois les sections de la semaine intégrées, relancés par l'intégration continue GitHub sur chaque pull request."
+  }
+ ],
+ "choix": "L'unité statistique est la partie, pas le coup, parce que les coups d'une partie dépendent les uns des autres et que les parties se répètent. Les graines sont les mêmes d'une configuration à l'autre, ce qui apparie les comparaisons. Les réponses hors format seraient comptées à part ; il n'y en a eu aucune, donc la valeur par défaut « coopérer » n'a pas joué.",
+ "ecarts": "Prévu pour la semaine 5 : protocole complet exécuté, tableaux, tests verts. Réalisé : tout cela, plus les outils de l'agent, l'agent testé avec Ollama et le joueur LLM, prévus en semaines 3 et 4 : le calendrier des séances s'est décalé avec le jour férié du 18 novembre, et deux membres n'ont rejoint le dépôt qu'au début de la semaine 5, d'où une tranche plus chargée. Les parties LLM, prévues en semaines 5 et 6, sont terminées dès la semaine 5 grâce au GPU. Limites à écrire dans le rapport : un seul adversaire (TFT), 10 manches, 3 trajectoires distinctes par configuration, deux modèles, un seul prompt, réponses brutes des parties Colab non rapatriées.",
+ "questions": [
+  "Faut-il rapporter les résultats par partie malgré le faible nombre de trajectoires distinctes, ou ajouter des températures et des invites différentes pour élargir l'échantillon ?",
+  "Le code du cours (agent_tj_sma.py et ses dix outils) n'est pas dans nos supports : l'agent a été reconstruit d'après le guide. Est-ce acceptable, ou pouvez-vous nous transmettre le code ?"
+ ],
+ "plan": "La semaine 6 est consacrée à l'analyse et à la rédaction : meilleure réponse contre tit-for-tat pour lire l'écart à l'induction à rebours, chapitres de l'agent, des tests et de la conclusion, rapport à 80 % avec le Gantt, et vérification automatique que chaque chiffre du rapport se recalcule depuis les résultats.",
+ "annexe": {
+  "titre": "Annexe : diagramme de Gantt prévu et réalisé à la fin de la semaine 5",
+  "image": "docs/gantt_realise.png",
+  "legende": "Prévu en gris, réalisé en vert (terminé) ou orange (en cours), à la fin de la semaine 5."
+ }
+}
