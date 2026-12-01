@@ -58,3 +58,54 @@ def test_rotation_des_roles_identique_dans_le_rapport_et_le_gantt():
         assert MOTS_DES_ROLES[role] in lignes[apres][1], (role, apres)          # rôle tenu en semaines 5 à 7
     assert all(avant != apres for avant, apres in roles.values())               # la rotation change chaque titulaire
 
+
+# ---- semaine 6 : chapitre de l'agent (Assia), chiffres des parties LLM (Marwane), conclusion (Jihane) -------
+@pytest.mark.skipif(not section_integree(4, "S6-ASSIA"),
+                    reason="section S6-ASSIA à intégrer : outils et validation dans le rapport (docs/taches/assia_s6.md)")
+def test_chapitre_de_l_agent_conforme_au_code():
+    import agent_tj_sma as agent
+    texte = chapitre(4)
+    for outil in agent.OUTILS:
+        assert f"`{outil.name}`" in texte, outil.name                         # chaque outil branché est décrit
+    for valeur, unite in ((agent.PLAFOND_MANCHES, "manches"), (agent.PLAFOND_GENERATIONS, "générations"),
+                          (agent.PLAFOND_REPETITIONS, "répétitions"), (agent.PLAFOND_STRATEGIES, "stratégies")):
+        assert f"{valeur} {unite}" in texte, (valeur, unite)                  # les plafonds du rapport sont ceux du code
+    assert "ValidationError" in texte and '{"erreur": message}' in texte      # les deux niveaux de validation
+
+
+# >>> S6-MARWANE : chiffres des parties LLM recalculés depuis resultats/ (docs/taches/marwane_s6.md)
+# def test_tableau_des_parties_llm_recalcule_depuis_les_resultats():
+#     """Chaque cellule chiffrée du tableau 5.3 se recalcule à partir des fichiers de resultats/."""
+#     lignes = {(l[0], l[1]): l for l in tableau(chapitre(5).split("### 5.3")[1].split("###")[0])}
+#     for modele in ("llama3.1", "qwen2.5"):
+#         for horizon, annonce in (("annonce", "oui"), ("non", "non")):
+#             p, ligne = parties(modele, horizon), lignes[(modele, annonce)]
+#             assert len(p) >= 10 and all(len(x["h_llm"]) == 10 for x in p)   # protocole : 10 parties de 10 manches
+#             assert ligne[2].startswith(f"{taux(x['h_llm'].count('C') / 10 for x in p)} %")
+#             assert ligne[3] == f"{len({''.join(x['h_llm']) for x in p})} sur {len(p)}"
+#             assert ligne[4] == f"{taux(x['h_llm'][0] == 'C' for x in p)} %"
+#             assert ligne[5] == f"{taux(x['h_llm'][-1] == 'C' for x in p)} %"
+#             assert ligne[6] == f"{statistics.mean(x['score_llm'] for x in p):.2f}".replace(".", ",")
+#             assert ligne[7] == f"{sum(x['defauts'] for x in p)} sur {sum(x['appels'] for x in p)}"
+
+
+# def test_reponses_hors_format_comptees_a_part():
+#     """Le rapport annonce 400 coups sans réponse hors format : on le recompte, fichier par fichier."""
+#     fichiers = [parties(m, h) for m in ("llama3.1", "qwen2.5") for h in ("annonce", "non")]
+#     appels = sum(x["appels"] for p in fichiers for x in p)
+#     defauts = sum(x["defauts"] for p in fichiers for x in p)
+#     assert appels == 400 and defauts == 0
+#     assert f"{appels} coups" in chapitre(5)
+# <<< S6-MARWANE
+
+
+@pytest.mark.skipif(not section_integree(8, "S6-JIHANE"),
+                    reason="section S6-JIHANE à intégrer : conclusion du rapport (docs/taches/jihane_s6.md)")
+def test_rapport_complet_et_conclusion_fidele_aux_resultats():
+    assert all(chapitre(i) is not None for i in range(1, 9))                  # les huit chapitres sont là
+    texte = chapitre(8)
+    for modele in ("llama3.1", "qwen2.5"):
+        cooperation = taux(x["h_llm"].count("C") / 10 for x in parties(modele, "annonce"))
+        assert re.search(rf"{cooperation}\s%\spour {re.escape(modele)}", texte), modele
+    assert "induction à rebours" in texte and "Ce que nous ne pouvons pas affirmer" in texte
+

@@ -123,7 +123,7 @@
 \rule{\linewidth}{0.6pt}\par\vspace{0.4cm}
 {\LARGE\bfseries Dilemme du prisonnier répété :\par tournoi d'Axelrod et agents LLM\par}
 \vspace{0.3cm}
-{\large Projet intégrateur n\textsuperscript{o} 6 · Rapport d'étape · semaine 5\par}
+{\large Projet intégrateur n\textsuperscript{o} 6 · Rapport d'étape · semaine 6\par}
 \vspace{0.2cm}\rule{\linewidth}{0.6pt}\par
 \vspace{2cm}
 {\large\bfseries Groupe 6\par}\vspace{0.3cm}
@@ -131,7 +131,7 @@
 \vspace{1.5cm}
 {\normalsize Encadrant : Pr Abdelilah JRAIFI\par}
 \vfill
-{\normalsize Année universitaire 2026-2027 · version du 2 décembre 2026\par}
+{\normalsize Année universitaire 2026-2027 · version du 9 décembre 2026\par}
 {\small Dépôt : github.com/wekt2k04/projet-groupe6-dilemme-repete-axelrod\par}
 \end{titlepage}
 \tableofcontents
@@ -581,6 +581,177 @@ chapitres 4 et 6.
 
 \newpage
 
+\section{4. L'agent LangChain et les joueurs
+LLM}\label{lagent-langchain-et-les-joueurs-llm}
+
+\subsection{4.1 Origine du code et construction de
+l'agent}\label{origine-du-code-et-construction-de-lagent}
+
+Le guide décrit un agent du cours, \texttt{agent\_tj\_sma.py}, doté de
+dix outils. Ce code ne figure pas dans nos supports : nous avons
+reconstruit l'agent d'après les conventions du guide (types annotés,
+docstring explicite, sortie JSON, paramètres plafonnés). Nous avons
+gardé le nom du fichier du cours et l'adapterons si nous recevons
+l'original. \texttt{construire\_agent} appelle
+\texttt{create\_agent(modele,\ OUTILS,\ system\_prompt=SYSTEM\_PROMPT)}
+de LangChain (versions installées : langchain 1.5.0, langchain-core
+1.8.0, langchain-ollama 1.1.0). Sans modèle fourni, il crée un
+\texttt{ChatOllama} de température 0 qui s'adresse à
+\texttt{http://127.0.0.1:11434}, le nom du modèle venant de la variable
+\texttt{OLLAMA\_MODEL} (\texttt{llama3.1} par défaut).
+
+Avec la version 1.5, \texttt{create\_agent} n'a plus de paramètre
+\texttt{verbose}, contrairement à l'ancien exécuteur d'agents. Notre
+fonction \texttt{interroger(agent,\ question,\ verbose=True)}
+reconstitue donc la trace à partir des messages échangés : elle affiche
+chaque appel d'outil avec ses arguments, le début du résultat (300
+caractères) et chaque réponse, puis renvoie tous les messages. Ce
+paramètre \texttt{verbose} est le nôtre.
+
+\subsection{4.2 Les trois outils}\label{les-trois-outils}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Outil
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Arguments (valeur par défaut)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Plafonds
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{tournoi\_axelrod} & strategies, manches (200), bruit (0), seed
+(0), repetitions (1) & 1000 manches, 20 répétitions, 7 stratégies \\
+\texttt{replicateur} & strategies, generations (200), manches (200),
+bruit (0), seed (0), repetitions (5) & 2000 générations, 1000 manches,
+20 répétitions \\
+\texttt{seuils\_actualisation} & t (5), r (3), p (1), s (0) & aucun \\
+\end{longtable}
+
+\texttt{tournoi\_axelrod} joue toutes les paires comme
+\texttt{jeux.tournoi}, auto-jeu compris, et renvoie une chaîne JSON
+contenant les paramètres effectifs, les noms, la matrice, le classement
+et les avertissements ; une liste de stratégies vide désigne les six du
+guide. \texttt{replicateur} estime d'abord la matrice par un tournoi,
+puis fait évoluer des parts égales ; il renvoie les parts finales,
+jusqu'à onze points de la trajectoire et la somme des parts.
+\texttt{seuils\_actualisation} renvoie le test de dilemme, les gains et
+les deux seuils (0,5 et 0,6667 par défaut) ; si les gains ne forment pas
+un dilemme, avec \(R=2\) par exemple, il le dit sans calculer de seuil.
+Le modèle ne lit ni le code ni les tests : il lit le nom de l'outil, sa
+docstring (de 469 à 863 caractères) et les types des arguments.
+
+\subsection{4.3 Deux niveaux de
+validation}\label{deux-niveaux-de-validation}
+
+Le premier niveau est le schéma : les types annotés sont vérifiés avant
+l'exécution, et une chaîne à la place d'une liste de stratégies, ou
+\texttt{manches="beaucoup"}, lèvent une \texttt{ValidationError}. Le
+schéma convertit en revanche \texttt{"200"} en 200, tolérance que
+reprennent nos contrôles. Le second niveau est dans l'outil :
+\texttt{\_preparer} vérifie que les stratégies forment une liste sans
+doublon de noms connus, et que le bruit est dans \([0,1]\). Toute
+violation lève \texttt{ValueError}, que l'outil attrape et renvoie sous
+la forme \texttt{\{"erreur":\ message\}}, si bien que l'agent peut lire
+l'erreur et l'expliquer.
+
+Les paramètres coûteux sont ramenés dans l'intervalle autorisé, avec un
+avertissement dans la sortie. Le notebook 02 montre un appel avec
+\(10^9\) manches et \(10^6\) répétitions qui devient 1000 manches et 20
+répétitions, avec les avertissements « manches ramené de 1000000000 à
+1000 (plafond 1000) » et « repetitions ramené de 1000000 à 20 (plafond
+20) ». Avec sept stratégies, soit 28 paires, un appel joue au plus 560
+000 manches.
+
+\subsection{4.4 Sécurité}\label{suxe9curituxe9}
+
+Aucun \texttt{eval} ni \texttt{exec} n'apparaît dans les fichiers Python
+du dépôt, et aucun texte produit par un modèle n'est exécuté. Les outils
+reçoivent des données : des nombres bornés et des noms cherchés dans une
+liste fermée, le dictionnaire \texttt{STRATEGIES\_ETENDUES}. Le nom
+\texttt{\_\_import\_\_(\textquotesingle{}os\textquotesingle{}).system(\textquotesingle{}echo\ pirate\textquotesingle{})},
+soumis comme stratégie, est traité comme n'importe quel nom inconnu : il
+produit une erreur et rien n'est exécuté, ce que montrent un test et le
+notebook 02. Enfin, Ollama n'écoute que sur \texttt{127.0.0.1}, réglage
+par défaut que nous ne changeons jamais en \texttt{0.0.0.0}, car un
+serveur ouvert au réseau répondrait à toute machine qui l'atteint.
+
+\subsection{4.5 Le prompt système}\label{le-prompt-systuxe8me}
+
+Le prompt système tient en quatre règles : pour tout résultat chiffré
+sur un tournoi, une population ou un seuil, appeler l'outil
+correspondant et ne jamais citer un chiffre de mémoire ; écrire les noms
+de stratégies exactement comme dans la liste fermée ; donner des gains
+moyens par manche en indiquant manches, bruit et graine ; signaler toute
+erreur ou tout avertissement d'un outil. Un test vérifie seulement que
+les phrases « appelle l'outil » et « jamais un chiffre de mémoire »
+figurent dans le texte : il protège contre une suppression accidentelle,
+non contre une désobéissance du modèle. Pour mesurer cette obéissance,
+\texttt{controles\_agent.py} fixe pour cinq questions l'outil et les
+arguments attendus, la dernière question, hors sujet, n'exigeant aucun
+outil.
+
+\subsection{4.6 Le faux modèle « scripté
+»}\label{le-faux-moduxe8le-scriptuxe9}
+
+\texttt{ModeleScripte} est un faux modèle de chat qui rejoue, dans
+l'ordre, une liste de réponses fixée dans le test : des demandes d'appel
+d'outil (\texttt{appel\_outil}), puis une réponse finale
+(\texttt{reponse\_finale}). Sa méthode \texttt{bind\_tools} renvoie le
+modèle lui-même, ce qui permet à \texttt{create\_agent} de lui attacher
+les outils sans fournisseur réel. Chaque texte qu'il produit commence
+par l'étiquette \texttt{{[}scripté{]}}, que les tests vérifient.
+
+Il prouve que la mécanique fonctionne : les outils sont acceptés par
+\texttt{create\_agent}, un appel valide exécute l'outil dont le JSON
+revient dans la conversation, une erreur d'outil revient sous forme
+lisible, deux outils s'enchaînent, puis la réponse finale termine la
+boucle. Dans le notebook 02, la boucle échange 6 messages et appelle
+\texttt{seuils\_actualisation} puis \texttt{tournoi\_axelrod}, dont la
+matrice sur 40 manches, \([[3{,}0 ; 0{,}975] ; [1{,}1 ; 1{,}0]]\),
+correspond au calcul à la main (\(39/40\) et \(44/40\)). En revanche,
+puisque le script fixe les choix avant toute question, il ne dit rien
+sur la capacité d'un vrai modèle à choisir l'outil, écrire les
+arguments, lire le résultat ou suivre le prompt. Cela se mesure avec
+Ollama, par plusieurs essais par question.
+
+\subsection{4.7 Le joueur LLM}\label{le-joueur-llm}
+
+Un \texttt{JoueurLLM} suit la signature d'une stratégie et se branche
+donc dans \texttt{match\_detail}. Sa chaîne est celle du TP6,
+\texttt{prompt\ \textbar{}\ modèle\ \textbar{}\ parseur}. Le message
+système donne les quatre gains, demande de maximiser le total de points
+et précise si l'horizon est annoncé (« La partie compte exactement 10
+manches ») ou non, car l'horizon est une variable de nos expériences. Le
+message humain donne l'historique des coups exécutés, le numéro de la
+manche et l'instruction de répondre par une ligne au format exact
+\texttt{CHOIX\ :\ COOPERER} ou \texttt{CHOIX\ :\ TRAHIR}.
+
+La réponse est lue par l'expression régulière
+\texttt{CHOIX\textbackslash{}s*:\textbackslash{}s*(COOP{[}ÉE{]}RER\textbar{}TRAHIR)},
+insensible à la casse. Si plusieurs lignes correspondent, la dernière
+fait foi, ce qui traite un modèle qui raisonne puis conclut. Une réponse
+sans ligne valide reçoit le coup par défaut, coopérer, et incrémente le
+compteur \texttt{defauts} ; la liste \texttt{reponses} garde pour chaque
+manche le texte brut, le coup joué et un indicateur de valeur par
+défaut. Nous avons choisi de coopérer parce que l'issue théorique est la
+trahison : un défaut « trahir » ferait passer une panne de format pour
+une conduite rationnelle et pousserait les mesures vers la prédiction à
+vérifier. Le défaut « coopérer » biaise en sens inverse, ce que nous
+assumons à condition de le rendre visible, d'où le nombre de réponses
+hors format rapporté avec chaque résultat. Enfin le joueur n'utilise pas
+le générateur \texttt{rng} : la variabilité vient du modèle et la graine
+ne la contrôle pas, d'où la répétition des parties (au moins 10 parties
+de 10 manches par configuration).
+
+\newpage
+
 \section{5. Expériences et
 résultats}\label{expuxe9riences-et-ruxe9sultats}
 
@@ -719,7 +890,42 @@ de l'induction à rebours à zéro.
 tit-for-tat (10 parties par configuration)}
 \end{figure}
 
-\subsection{5.4 L'agent}\label{lagent}
+\subsection{5.4 Écarts à la théorie}\label{uxe9carts-uxe0-la-thuxe9orie}
+
+L'induction à rebours prédit 0 \% de coopération à horizon annoncé. Nous
+observons 63 \% pour llama3.1 et 68 \% pour qwen2.5, et le tableau
+n'autorise aucune lecture qui ramènerait ces valeurs à zéro. La
+prédiction n'est donc pas vérifiée, ni en moyenne, ni dans la première
+manche.
+
+Deux nuances limitent la portée de cet écart. D'abord, la prédiction
+vaut pour deux joueurs qui raisonnent tous deux par induction. Contre
+tit-for-tat, qui est conditionnel et non rationnel au sens du cours, la
+meilleure réponse sur dix manches, que nous avons obtenue en parcourant
+les 1 024 séquences possibles (fonction
+\texttt{meilleure\_reponse\_sequence}, notebook 03), est de coopérer
+neuf fois puis de trahir à la dernière, pour 3,2 points par manche,
+contre 3 pour tit-for-tat face à lui-même et 1,4 pour une trahison
+permanente. Que qwen2.5 coopère d'abord puis trahisse en fin de partie
+s'accorde avec cette réponse optimale, mais aussi avec l'idée d'un
+effondrement partiel de la fin vers le début, conforme en esprit à
+l'induction, sans trahison dès la première manche. Nos données ne
+départagent pas ces deux lectures. Ensuite, l'effet de l'annonce de
+l'horizon n'est pas cohérent d'un modèle à l'autre. qwen2.5 coopère
+moins quand l'horizon est annoncé (68 \% contre 83 \%), dans le sens de
+la théorie, mais cet écart repose sur très peu de trajectoires. llama3.1
+coopère davantage avec l'annonce (63 \% contre 31 \%), dans le sens
+contraire, et l'écart n'est pas significatif au seuil de 5 \%.
+
+Nous ne tirons aucune conclusion d'une partie isolée. En particulier, le
+fait que llama3.1 trahisse de bout en bout dans 30 \% des parties
+n'établit pas qu'il raisonne par induction : une trahison dès la
+première manche contre tit-for-tat coûte cher (1,4 point par manche
+contre 2,9 pour les parties coopératives), et nous n'avons pas de
+réponses brutes complètes pour savoir comment le modèle justifie ce
+choix.
+
+\subsection{5.5 L'agent}\label{lagent}
 
 Sur le GPU, les 30 essais (15 par modèle) sont conformes : les questions
 1 à 4 appellent l'outil attendu, avec deux appels de tournoi pour la
@@ -727,10 +933,120 @@ question 4, et la question 5, hors sujet, n'appelle aucun outil. Les
 durées moyennes vont de 1 à 15 secondes. Sur CPU, llama3.1 réussit 12
 essais exploitables sur 12 et qwen2.5 10 sur 10 (série partielle), en 19
 à 196 secondes en moyenne. Les trois essais de la question 4 de llama3.1
-sur CPU sont inexploitables à cause d'un bug de notre contrôle, et ont
-été rejoués sur le GPU. llama3.1 écrit parfois les nombres des arguments
-sous forme de chaînes ; le schéma de l'outil les convertit et le calcul
-est juste.
+sur CPU sont inexploitables à cause d'un bug de notre contrôle, expliqué
+au chapitre 6, et ont été rejoués sur le GPU. llama3.1 écrit parfois les
+nombres des arguments sous forme de chaînes ; le schéma de l'outil les
+convertit et le calcul est juste.
+
+\subsection{5.6 Limites}\label{limites}
+
+Nos résultats sur les modèles de langage valent pour un seul adversaire
+(tit-for-tat), des parties de 10 manches, deux modèles et un seul
+prompt. Chaque configuration ne compte que 3 trajectoires distinctes, ce
+qui donne une puissance statistique faible : un écart non significatif
+ne prouve pas l'absence d'effet, et un écart significatif repose sur peu
+d'information indépendante. Ni la température ni le prompt n'ont varié.
+Les réponses brutes complètes des parties jouées sur Colab n'ont pas été
+rapatriées : seules la première et la dernière réponse de la partie 1 le
+sont, alors que celles des six parties locales le sont. Pour l'agent,
+trois essais par question et cinq questions ne permettent que de dire
+que les appels sont corrects dans ces cas, pas qu'ils le sont en
+général, et les arguments des essais Colab n'ont pas été conservés. Pour
+les stratégies classiques, le classement dépend de l'ensemble des sept
+stratégies que nous avons choisi.
+
+\newpage
+
+\section{6. Tests et qualité}\label{tests-et-qualituxe9}
+
+\subsection{6.1 Ce que la suite
+contient}\label{ce-que-la-suite-contient}
+
+La suite pytest compte 81 tests, tous verts, et s'exécute en quelques
+secondes avec la commande \texttt{python\ -m\ pytest} lancée depuis la
+racine du dépôt ; l'intégration continue la relance à chaque push sur le
+dépôt. Elle se répartit en six fichiers : 25 tests pour les fonctions
+pures de \texttt{jeux.py}, 16 pour les outils et la boucle de l'agent
+hors ligne, 16 pour le joueur LLM, 6 pour les contrôles automatiques des
+essais de l'agent, 13 pour le module d'expériences et 5 pour la
+cohérence des livrables. Les trois premiers fichiers sont décrits aux
+chapitres 3 et 4 ; nous développons ici les autres.
+
+Les 13 tests du module d'expériences vérifient les briques statistiques
+sur des valeurs connues : l'intervalle de Wilson, la moyenne et son
+intervalle, le résumé d'une configuration (coopération, trajectoires
+distinctes, défauts comptés à part), la comparaison des horizons, la
+prédiction de l'induction à rebours, le chargement des fichiers de
+parties, les protocoles multi-graines du tournoi et du réplicateur, et
+la meilleure réponse contre TFT par énumération (coopérer neuf fois puis
+trahir, 3,2 points par manche sur dix manches ; refus d'un horizon de
+plus de 16 manches). L'un vérifie que le bootstrap porte sur les parties
+et non sur les coups, un autre que des trajectoires identiques ne sont
+comptées qu'une fois.
+
+Les 5 tests de cohérence des livrables relisent le dépôt comme le ferait
+un correcteur. Ils recalculent chaque cellule chiffrée du tableau des
+parties LLM (section 5.3) à partir des fichiers de \texttt{resultats/},
+recomptent les 400 coups et l'absence de réponse hors format, vérifient
+que le chapitre 4 décrit exactement les outils et les plafonds du code,
+que la rotation des rôles est la même dans le rapport et dans le
+classeur du Gantt, et que la conclusion reprend les chiffres des
+résultats.
+
+\subsection{6.2 Des tests sans modèle, étiquetés comme
+tels}\label{des-tests-sans-moduxe8le-uxe9tiquetuxe9s-comme-tels}
+
+Aucun test ne dépend d'un modèle réel. Les tests de l'agent et du joueur
+utilisent un faux modèle qui rejoue des réponses fixées et dont chaque
+sortie porte l'étiquette \texttt{{[}scripté{]}}. Ils prouvent que la
+mécanique fonctionne (outils acceptés, erreurs lisibles, appels
+enchaînés, réponse sans ligne \texttt{CHOIX} comptée comme défaut, texte
+ressemblant à du code jamais exécuté) et ne prouvent rien sur la qualité
+d'un vrai modèle. Cette qualité se mesure autrement, par les essais
+répétés du chapitre 5, avec un contrôle automatique de l'outil appelé et
+de ses arguments.
+
+Les tests qui font intervenir le hasard utilisent une graine fixe et une
+tolérance large, de sorte qu'ils donnent le même verdict à chaque
+exécution tout en restant robustes à un changement mineur du code. Une
+recherche dans les fichiers Python du dépôt ne trouve aucun appel à
+\texttt{eval} ni à \texttt{exec}, et la règle d'écoute d'Ollama sur
+\texttt{127.0.0.1} est inscrite dans les conventions et dans le README.
+
+\subsection{6.3 Un incident et ce qu'il a
+changé}\label{un-incident-et-ce-quil-a-changuxe9}
+
+Lors des essais de l'agent sur CPU, les trois essais de la question 4 de
+llama3.1 sont sortis en erreur. La cause n'était pas le modèle mais
+notre propre contrôle, qui appliquait \texttt{round()} à l'argument
+\texttt{bruit} : le modèle avait écrit ce nombre sous forme de chaîne,
+et l'arrondi d'une chaîne lève une exception. Nous avons failli lire ce
+résultat comme un échec de l'agent. Nous avons corrigé le contrôle, qui
+convertit maintenant les valeurs avant de les comparer, puis nous avons
+ajouté un test de non-régression, où une chaîne \texttt{"0.01"} est
+acceptée pour le bruit, et rejoué les essais sur le GPU, où les 30
+essais sont conformes. Les trois essais perdus restent dans le fichier
+de résultats sous la rubrique « non exploitables », séparés des essais
+conformes et des essais non conformes. L'enseignement est que le
+dispositif de mesure doit lui-même être testé, et que les essais perdus
+par un bug se comptent à part au lieu de s'effacer.
+
+\subsection{6.4 Reproductibilité et
+traçabilité}\label{reproductibilituxe9-et-trauxe7abilituxe9}
+
+Chaque fichier de résultats d'un vrai modèle consigne le modèle et son
+empreinte, la version du serveur Ollama, la température, la graine de
+base et le matériel. Les graines des parties sont les mêmes d'une
+configuration à l'autre. Pour vérifier que le matériel ne change pas les
+résultats, nous avons rejoué six parties de llama3.1 avec horizon
+annoncé sur CPU : les six trajectoires sont identiques à celles du GPU,
+coup pour coup. Cette comparaison ne porte que sur cette configuration.
+
+Les figures et les tableaux du chapitre 5 viennent du notebook 03,
+exécuté sur ces fichiers ; chaque chiffre du rapport est repris d'une
+sortie réelle. Ce qui n'a pas été vérifié est dit : les réponses brutes
+complètes des parties du GPU n'ont pas été conservées, et les tests ne
+couvrent pas la qualité des prompts ni celle des modèles.
 
 \newpage
 
@@ -800,18 +1116,14 @@ par \texttt{tools/build\_gantt\_realise.py}.
 \caption{Gantt réalisé, prévu en gris et réalisé en couleur}
 \end{figure}
 
-À la fin de la semaine 5, 15 tâches sur 19 sont terminées, deux sont en
-cours (le réplicateur et les écarts à la théorie ; la rédaction du
-rapport) et deux restent à faire (le code finalisé avec l'archive, puis
-le bilan du Gantt). Les tâches prévues en semaines 3 et 4 (outils de
-l'agent, tests hors ligne, agent avec Ollama, chaîne prompt, modèle et
-parseur, premiers classements, Gantt de mi-parcours) ont été intégrées
-en semaine 5 : le calendrier des séances s'est décalé avec le jour férié
-du 18 novembre, et deux membres n'ont rejoint le dépôt qu'au début de la
-semaine 5. À l'inverse, les parties LLM, prévues sur les semaines 5 et
-6, sont terminées dès la semaine 5, parce qu'un GPU gratuit joue une
-partie en 2 à 3 secondes une fois le modèle chargé, contre 42 à 84
-secondes sur CPU.
+À la fin de la semaine 6, 16 tâches sur 19 sont terminées. La rédaction
+du rapport, à 80 \% comme prévu, et le code finalisé avec l'archive sont
+en cours ; le bilan du Gantt reste à faire en semaine 7. Le réplicateur
+et les écarts à la théorie, prévus en semaine 5, se terminent en semaine
+6 avec le calcul de la meilleure réponse contre tit-for-tat. Les tâches
+prévues en semaines 3 et 4, intégrées en semaine 5, restent le principal
+écart du projet ; les parties LLM, à l'inverse, ont été terminées une
+semaine plus tôt que prévu grâce au GPU.
 
 \subsection{7.3 Discipline Git}\label{discipline-git}
 
@@ -849,9 +1161,70 @@ en dix minutes par le membre désigné ; tous sont dans
 qui a été réalisé, les choix, les écarts entre le prévu et le réalisé,
 les questions au professeur, le plan de la semaine suivante et le Gantt
 en annexe. Wilfried a présenté la semaine 1 (cadrage, fiche de lecture,
-Gantt prévisionnel) et Assia la semaine 2 (prototype Python). Marwane
-présente la semaine 5 (outils de l'agent, joueur LLM et protocole
-complet des expériences). Les questions posées au professeur figurent
-dans chaque point d'avancement.
+Gantt prévisionnel) et Assia la semaine 2 (prototype Python). Marwane a
+présenté la semaine 5 (outils de l'agent, joueur LLM et protocole
+complet des expériences) et Jihane présente la semaine 6 (code finalisé
+et rapport à 80 \%). Les questions posées au professeur figurent dans
+chaque point d'avancement.
+
+\newpage
+
+\section{8. Conclusion}\label{conclusion}
+
+Nous voulions savoir si un agent de langage, placé dans la situation où
+l'induction à rebours prédit la trahison, se comporte comme la théorie,
+comme les stratégies classiques ou autrement. Nos résultats permettent
+une réponse partielle et prudente.
+
+Du côté des stratégies classiques, nos simulations retrouvent les
+résultats du cours et en précisent la portée. Les seuils d'actualisation
+de 1/2 pour le rancunier et de 2/3 pour la déviation alternée contre
+tit-for-tat sont retrouvés par le calcul, celui de 1/2 l'étant aussi par
+simulation. Le classement du tournoi dépend du bruit : le rancunier
+gagne dans toutes les graines sans bruit, mais il partage la première
+place avec toujours trahir à 1 \% de bruit et la perd à 5 \%. À 1 \% de
+bruit, le réplicateur ne donne pas de réponse unique, ce qui impose de
+rejouer plusieurs graines avant de désigner une population gagnante.
+
+Du côté des agents de langage, l'induction à rebours n'est pas observée
+: la coopération moyenne contre tit-for-tat atteint 63 \% pour llama3.1
+et 68 \% pour qwen2.5 avec horizon annoncé, là où la théorie prédit
+zéro. qwen2.5 coopère à la première manche dans toutes les parties puis
+trahit en fin de partie, ce qui ressemble à un effondrement partiel de
+la fin vers le début, mais s'accorde aussi avec la meilleure réponse à
+tit-for-tat, qui consiste à coopérer jusqu'à l'avant-dernière manche.
+llama3.1 se partage entre trois parties de trahison continue et sept
+parties plus coopératives, du moins avec l'horizon annoncé. L'effet de
+l'annonce de l'horizon n'a pas le même sens chez les deux modèles. Nous
+n'en tirons pas de loi générale.
+
+Ce que nous ne pouvons pas affirmer tient aux limites de notre
+protocole. Nous n'avons testé qu'un adversaire, des parties de dix
+manches, deux modèles et un prompt, et chaque configuration ne compte
+que trois trajectoires distinctes sur dix parties, si bien que les tests
+statistiques reposent sur peu d'information indépendante. Nous ne savons
+pas pourquoi un modèle trahit : les réponses brutes des parties jouées
+sur le GPU n'ont pas été conservées. L'agent LangChain appelle les bons
+outils dans les 30 essais du GPU, mais cela ne couvre que cinq questions
+posées trois fois par modèle. Enfin, l'agent est une reconstruction
+faite d'après le guide, puisque le code du cours ne figurait pas dans
+nos supports.
+
+Si nous recommencions, nous changerions plusieurs choses. Nous ferions
+varier la température et la formulation du prompt dès le début, afin
+d'obtenir plus de trajectoires distinctes qu'avec une température et un
+prompt uniques. Nous opposerions les modèles à d'autres adversaires que
+tit-for-tat, dont un second modèle de langage, et nous allongerions les
+parties pour voir si le schéma de fin de partie persiste. Nous
+rapatrierions toutes les réponses brutes, quel que soit le matériel, et
+nous testerions le dispositif de contrôle avant de lancer les essais, ce
+qui nous aurait épargné le bug de la question 4.
+
+Quant au travail d'équipe, la rotation des rôles à la fin de la semaine
+4 a mis chacun face à une partie du projet qu'il devait intégrer,
+vérifier et savoir expliquer, et la suite de tests, toujours verte,
+permet de vérifier qu'une partie reprise fonctionne toujours. Le plus
+difficile n'a pas été de faire jouer un modèle, mais de dire honnêtement
+ce que ses parties permettent de conclure.
 
 \end{document}

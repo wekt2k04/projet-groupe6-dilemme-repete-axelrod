@@ -1,0 +1,69 @@
+{
+ "semaine": 6,
+ "titre_livrable": "Mini-livrable de la semaine 6 : analyse, code finalisé et rapport à 80 %",
+ "date": "9 décembre 2026",
+ "membres": [
+  "TSETSE Komla Edem Wilfried (IDIA3)",
+  "SADOUR Assia (IDIA3)",
+  "MARZAQ Jihane",
+  "ZERBAOUI Marwane"
+ ],
+ "objet": "Le projet n° 6 compare des stratégies classiques du dilemme du prisonnier répété et des agents LLM locaux. Les expériences étant terminées en semaine 5, la semaine 6 est consacrée à la finalisation du code, à ses tests et à la rédaction du rapport, dont le diagramme de Gantt fait partie.",
+ "realise": [
+  {
+   "titre": "2.1 Organisation de l'équipe",
+   "texte": "Les rôles sont ceux d'après la rotation de la semaine 4. Le point d'avancement est présenté par Jihane. Chaque membre intègre une section de la deuxième tranche, liée à son rôle et vérifiée par un test dédié (docs/taches/).",
+   "table": [
+    [
+     "Membre",
+     "Rôle (semaines 5 à 7)",
+     "Section intégrée en semaine 6"
+    ],
+    [
+     "Jihane",
+     "Cheffe de projet",
+     "conclusion du rapport, fidèle aux résultats"
+    ],
+    [
+     "Wilfried",
+     "Quant / Python",
+     "meilleure réponse contre TFT par énumération (experiences.py)"
+    ],
+    [
+     "Assia",
+     "Développeuse de l'agent",
+     "outils et validation dans le chapitre de l'agent, conformes au code"
+    ],
+    [
+     "Marwane",
+     "Testeur",
+     "tableau des parties LLM recalculé depuis resultats/"
+    ]
+   ]
+  },
+  {
+   "titre": "2.2 Meilleure réponse contre tit-for-tat",
+   "texte": "Pour lire l'écart entre les agents LLM et l'induction à rebours, la fonction meilleure_reponse_sequence énumère les 1 024 suites de coups possibles sur dix manches. Contre tit-for-tat, la meilleure est de coopérer neuf fois puis de trahir à la dernière, pour 3,2 points par manche, contre 3 pour tit-for-tat face à lui-même et 1,4 pour une trahison permanente. qwen2.5 sans annonce joue exactement cette suite dans trois parties sur dix. L'induction à rebours suppose deux joueurs rationnels ; tit-for-tat est conditionnel, si bien que coopérer longtemps puis trahir à la fin est la réponse optimale, et non un échec de la théorie."
+  },
+  {
+   "titre": "2.3 Code finalisé",
+   "texte": "La suite pytest compte 81 tests une fois les sections de la semaine intégrées : 25 pour jeux.py, 16 pour l'agent hors ligne, 16 pour le joueur LLM, 6 pour les contrôles des essais, 13 pour les expériences et 5 pour la cohérence des livrables, qui recalculent les chiffres du rapport à partir des résultats. Aucun eval ni exec n'apparaît dans le code, et tous les appels à Ollama visent 127.0.0.1. L'agent reste une reconstruction d'après le guide, ce que le rapport écrit explicitement."
+  },
+  {
+   "titre": "2.4 Rapport rédigé à 80 %",
+   "texte": "Les huit chapitres sont rédigés : introduction, cadre théorique, conventions et fonctions Python, agent et joueurs LLM, expériences, tests et qualité, organisation et planification, conclusion. Le rapport d'étape de la semaine (docs/rapport/rapport_groupe6_projet6.pdf) contient les deux Gantt et les figures du chapitre 5 ; chaque chiffre du chapitre 5 vient de la sortie du notebook 03 ou d'un fichier de resultats/. Restent le bilan du Gantt, l'assemblage final et la relecture croisée."
+  }
+ ],
+ "choix": "Nous présentons l'écart à la théorie comme une observation et non comme un résultat général. L'unité statistique reste la partie, les intervalles sont des bootstraps sur les parties, et les valeurs p sont accompagnées de la mention des trajectoires distinctes, qui en limite la portée. Les chapitres décrivent aussi ce que nos tests ne montrent pas : le faux modèle (scripté) prouve la mécanique, jamais la qualité d'un vrai modèle.",
+ "ecarts": "Prévu pour la semaine 6 : code finalisé avec ses tests, rapport rédigé à 80 %, Gantt dans le rapport. Réalisé : tout cela. Le réplicateur et les écarts à la théorie, prévus en semaine 5, se terminent en semaine 6 avec la meilleure réponse contre tit-for-tat. L'écart principal du projet reste celui de la semaine 5 : les tâches des semaines 3 et 4 y ont été intégrées. Les parties LLM, à l'inverse, ont été terminées une semaine plus tôt que prévu.",
+ "questions": [
+  "Pour le chapitre des expériences, est-il préférable de présenter l'écart à l'induction à rebours comme un résultat principal, ou comme une observation exploratoire, compte tenu des 3 trajectoires distinctes par configuration ?",
+  "Quels éléments l'archive finale doit-elle contenir en plus du code, des notebooks, des résultats et du rapport ?"
+ ],
+ "plan": "La semaine 7 est la dernière : remise du rapport et de l'archive du projet, produite avec l'outil tools/archiver.py, puis bilan du Gantt réalisé contre le Gantt prévu, avec les limites de l'étude et ce que nous referions.",
+ "annexe": {
+  "titre": "Annexe : diagramme de Gantt prévu et réalisé à la fin de la semaine 6",
+  "image": "docs/gantt_realise.png",
+  "legende": "Prévu en gris, réalisé en vert (terminé) ou orange (en cours), à la fin de la semaine 6."
+ }
+}
