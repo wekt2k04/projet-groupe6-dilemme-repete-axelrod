@@ -55,22 +55,21 @@ def classement_multi_graines(strategies=None, bruit=0.0, graines=range(30), manc
                 "premier": premiers[n] / len(graines)} for n in strategies}
 
 
-# >>> S5-WILFRIED : réplicateur rejoué sur 30 graines (docs/taches/wilfried_s5.md)
-# def replicateur_multi_graines(strategies=None, bruit=0.0, graines=range(30), manches=200, repetitions=10, generations=200):
-#     """Parts finales du réplicateur (parts égales au départ) pour chaque graine.
+def replicateur_multi_graines(strategies=None, bruit=0.0, graines=range(30), manches=200, repetitions=10, generations=200):
+    """Parts finales du réplicateur (parts égales au départ) pour chaque graine.
 
-#     Renvoie {nom: {"part_moyenne": m, "part_ecart_type": s, "domine": fraction de graines où la part est maximale}}."""
-#     strategies = strategies if strategies is not None else STRATEGIES
-#     noms = list(strategies)
-#     finales = []
-#     for g in graines:
-#         _, M, _ = tournoi(strategies, manches=manches, bruit=bruit, seed=g, repetitions=repetitions)
-#         finales.append(replicateur(M, np.ones(len(noms)) / len(noms), generations)[-1])
-#     finales = np.array(finales)
-#     dominants = np.bincount(finales.argmax(axis=1), minlength=len(noms)) / len(finales)
-#     return {n: {"part_moyenne": float(finales[:, i].mean()), "part_ecart_type": float(finales[:, i].std(ddof=1)),
-#                 "domine": float(dominants[i])} for i, n in enumerate(noms)}
-# <<< S5-WILFRIED
+    Renvoie {nom: {"part_moyenne": m, "part_ecart_type": s, "domine": fraction de graines où la part est maximale}}."""
+    strategies = strategies if strategies is not None else STRATEGIES
+    noms = list(strategies)
+    finales = []
+    for g in graines:
+        _, M, _ = tournoi(strategies, manches=manches, bruit=bruit, seed=g, repetitions=repetitions)
+        finales.append(replicateur(M, np.ones(len(noms)) / len(noms), generations)[-1])
+    finales = np.array(finales)
+    dominants = np.bincount(finales.argmax(axis=1), minlength=len(noms)) / len(finales)
+    return {n: {"part_moyenne": float(finales[:, i].mean()), "part_ecart_type": float(finales[:, i].std(ddof=1)),
+                "domine": float(dominants[i])} for i, n in enumerate(noms)}
+<<< S5-WILFRIED
 
 
 # ----------------------------------------------------------------------------- parties d'agents LLM
