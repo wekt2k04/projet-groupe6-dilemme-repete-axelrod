@@ -69,7 +69,6 @@ def replicateur_multi_graines(strategies=None, bruit=0.0, graines=range(30), man
     dominants = np.bincount(finales.argmax(axis=1), minlength=len(noms)) / len(finales)
     return {n: {"part_moyenne": float(finales[:, i].mean()), "part_ecart_type": float(finales[:, i].std(ddof=1)),
                 "domine": float(dominants[i])} for i, n in enumerate(noms)}
-<<< S5-WILFRIED
 
 
 # ----------------------------------------------------------------------------- parties d'agents LLM
