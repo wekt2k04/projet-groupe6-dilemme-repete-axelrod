@@ -10,8 +10,11 @@ from experiences import (bootstrap_moyenne, charger_parties, classement_multi_gr
                          intervalle_wilson, moyenne_ic, resume_config, theorie_induction)
 
 replicateur_multi_graines = getattr(experiences, "replicateur_multi_graines", None)
+meilleure_reponse_sequence = getattr(experiences, "meilleure_reponse_sequence", None)
 section_s5_wilfried = pytest.mark.skipif(replicateur_multi_graines is None, reason="section S5-WILFRIED à intégrer : "
                                          "réplicateur multi-graines (docs/taches/wilfried_s5.md)")
+section_s6_wilfried = pytest.mark.skipif(meilleure_reponse_sequence is None, reason="section S6-WILFRIED à intégrer : "
+                                         "meilleure réponse contre TFT (docs/taches/wilfried_s6.md)")
 
 
 def partie(h_llm, defauts=0, score=2.0):
@@ -61,6 +64,27 @@ def test_comparaison_des_horizons():
 
 def test_theorie_induction():
     assert theorie_induction(10).tolist() == [0.0] * 10
+
+
+@section_s6_wilfried
+def test_meilleure_reponse_contre_tft_et_contre_toujours_c():
+    # Contre TFT sur 10 manches : coopérer 9 fois puis trahir à la dernière, (9 x 3 + 5) / 10 = 3,2 points par manche.
+    suite, score, examinees = meilleure_reponse_sequence("TFT", 10)
+    assert examinees == 1024
+    assert suite == ["C"] * 9 + ["D"]
+    assert score == pytest.approx(3.2)
+    # Contre toujours_C, trahir partout rapporte T = 5 à chaque manche.
+    suite, score, _ = meilleure_reponse_sequence("toujours_C", 4)
+    assert suite == ["D"] * 4 and score == pytest.approx(5.0)
+
+
+@section_s6_wilfried
+def test_meilleure_reponse_refuse_les_horizons_hors_plafond():
+    for manches in (0, 17):
+        with pytest.raises(ValueError):
+            meilleure_reponse_sequence("TFT", manches)
+    with pytest.raises(ValueError):
+        meilleure_reponse_sequence("inconnue", 5)
 
 
 def test_charger_parties(tmp_path):
