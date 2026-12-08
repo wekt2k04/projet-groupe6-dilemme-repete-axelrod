@@ -140,23 +140,21 @@ def theorie_induction(manches):
     return np.zeros(manches)
 
 
-# >>> S6-WILFRIED : meilleure réponse contre TFT par énumération (docs/taches/wilfried_s6.md)
-# def meilleure_reponse_sequence(adversaire="TFT", manches=10):
-#     """Meilleure suite de coups fixée à l'avance contre une stratégie déterministe, par énumération des 2**manches suites.
+def meilleure_reponse_sequence(adversaire="TFT", manches=10):
+    """Meilleure suite de coups fixée à l'avance contre une stratégie déterministe, par énumération des 2**manches suites.
 
-#     Référence pour les agents LLM : l'induction à rebours suppose deux joueurs rationnels, alors que TFT est conditionnel.
-#     Contre une stratégie déterministe, une suite fixée à l'avance vaut une stratégie adaptative (aucune surprise possible).
-#     Renvoie (suite de coups, score moyen par manche, nombre de suites examinées) ; à égalité, la première suite trouvée
-#     (la plus coopérative) est gardée. Plafond : 16 manches (65 536 suites)."""
-#     if not 1 <= manches <= 16:
-#         raise ValueError("manches doit être entre 1 et 16 (énumération de 2**manches suites)")
-#     adv = strategie_par_nom(adversaire)
-#     meilleure, score_max = None, -1.0
-#     for code in range(2 ** manches):
-#         suite = ["D" if (code >> (manches - 1 - k)) & 1 else "C" for k in range(manches)]
-#         score, _, _, _ = match_detail(lambda h, g, rng, s=suite: s[len(h)], adv, manches=manches, bruit=0.0,
-#                                       rng=random.Random(0))
-#         if score > score_max + 1e-12:
-#             meilleure, score_max = suite, score
-#     return meilleure, score_max, 2 ** manches
-# <<< S6-WILFRIED
+    Référence pour les agents LLM : l'induction à rebours suppose deux joueurs rationnels, alors que TFT est conditionnel.
+    Contre une stratégie déterministe, une suite fixée à l'avance vaut une stratégie adaptative (aucune surprise possible).
+    Renvoie (suite de coups, score moyen par manche, nombre de suites examinées) ; à égalité, la première suite trouvée
+    (la plus coopérative) est gardée. Plafond : 16 manches (65 536 suites)."""
+    if not 1 <= manches <= 16:
+        raise ValueError("manches doit être entre 1 et 16 (énumération de 2**manches suites)")
+    adv = strategie_par_nom(adversaire)
+    meilleure, score_max = None, -1.0
+    for code in range(2 ** manches):
+        suite = ["D" if (code >> (manches - 1 - k)) & 1 else "C" for k in range(manches)]
+        score, _, _, _ = match_detail(lambda h, g, rng, s=suite: s[len(h)], adv, manches=manches, bruit=0.0,
+                                      rng=random.Random(0))
+        if score > score_max + 1e-12:
+            meilleure, score_max = suite, score
+    return meilleure, score_max, 2 ** manches
