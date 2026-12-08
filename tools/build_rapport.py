@@ -84,7 +84,7 @@ GARDE = r"""```{=latex}
 {\normalsize Encadrant : Pr Abdelilah JRAIFI\par}
 \vfill
 {\normalsize Année universitaire 2026-2027 · version du @DATE@\par}
-{\small Dépôt : github.com/wekt2k04/projet-groupe6-dilemme-repete-axelrod\par}
+{\small Dépôt : \url{https://github.com/wekt2k04/projet-groupe6-dilemme-repete-axelrod}\par}
 \end{titlepage}
 \tableofcontents
 \newpage
