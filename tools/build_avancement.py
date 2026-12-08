@@ -5,7 +5,7 @@ Usage depuis la racine du dépôt :   python tools/build_avancement.py 1
 Entrée : docs/avancement/sources/SN.json. Sortie : docs/avancement/SN.pdf et aperçus PNG (docs/avancement/apercu/, non versionnés).
 Structure : page de garde (logo pleine largeur, filet bleu), corps de 2 pages au plus (sections 1 à 5), annexe Gantt en paysage.
 Le script refuse un corps de plus de 2 pages. Prérequis : pip install playwright ; python -m playwright install chromium.
-Le logo n'apparaît que sur la page de garde.
+Le logo n'apparaît que sur la page de garde, avec le lien cliquable du dépôt GitHub (DEPOT), sous la liste des membres.
 """
 import base64
 import html
@@ -17,6 +17,7 @@ import sys
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 BLEU = "#1f3864"
+DEPOT = "https://github.com/wekt2k04/projet-groupe6-dilemme-repete-axelrod"
 
 
 def b64(chemin):
@@ -55,7 +56,9 @@ th, td {{ border: 0.7pt solid #8a8a8a; padding: 3pt 7pt; text-align: left; }} th
 .garde .mod {{ font-size: 12pt; line-height: 1.75; margin-top: 52pt; }}
 .garde .titre {{ font-size: 23pt; font-weight: bold; color: {BLEU}; margin: 52pt 0 18pt; line-height: 1.25; }}
 .garde .sous {{ font-size: 15pt; margin: 6pt 0; }} .garde .date {{ font-size: 12pt; color: #333; margin-top: 12pt; }}
-.garde .bas {{ position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; text-align: left; font-size: 11.5pt; line-height: 1.65; }}
+.garde .bas {{ position: absolute; bottom: 0; left: 0; right: 0; text-align: left; font-size: 11.5pt; line-height: 1.65; }}
+.garde .cols {{ display: flex; justify-content: space-between; }}
+.garde .depot {{ margin-top: 7pt; font-size: 11pt; }} .garde .depot a {{ color: {BLEU}; text-decoration: underline; }}
 .corps {{ page-break-after: always; }}
 .annexe {{ page: paysage; text-align: center; }} .annexe h2 {{ text-align: left; margin-top: 0; }}
 .annexe img {{ max-width: 100%; max-height: 14.6cm; }} .annexe .leg {{ font-size: 11pt; margin-top: 6pt; color: #333; }}
@@ -71,7 +74,8 @@ def construire_html(spec):
 <div class="mod">Module : Théorie des Jeux et Systèmes Multi-Agents<br>Projet intégrateur n° 6</div>
 <div class="titre">Dilemme du prisonnier répété :<br>tournoi d'Axelrod et agents LLM</div>
 <div class="sous">{e(spec['titre_livrable'])}</div><div class="date">Séance du {e(spec['date'])}</div>
-<div class="bas"><div><b>Réalisé par (groupe 6) :</b><br>{membres}</div><div><b>Encadré par :</b><br>Pr Abdelilah JRAIFI</div></div></div>"""
+<div class="bas"><div class="cols"><div><b>Réalisé par (groupe 6) :</b><br>{membres}</div><div><b>Encadré par :</b><br>Pr Abdelilah JRAIFI</div></div>
+<div class="depot"><b>Dépôt du projet :</b> <a href="{DEPOT}">{DEPOT}</a></div></div></div>"""
     realise = ""
     for s in spec["realise"]:
         realise += f"<h3>{e(s['titre'])}</h3>{paragraphes(s['texte'])}"
