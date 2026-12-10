@@ -73,30 +73,28 @@ def test_chapitre_de_l_agent_conforme_au_code():
     assert "ValidationError" in texte and '{"erreur": message}' in texte      # les deux niveaux de validation
 
 
-# >>> S6-MARWANE : chiffres des parties LLM recalculés depuis resultats/ (docs/taches/marwane_s6.md)
-# def test_tableau_des_parties_llm_recalcule_depuis_les_resultats():
-#     """Chaque cellule chiffrée du tableau 5.3 se recalcule à partir des fichiers de resultats/."""
-#     lignes = {(l[0], l[1]): l for l in tableau(chapitre(5).split("### 5.3")[1].split("###")[0])}
-#     for modele in ("llama3.1", "qwen2.5"):
-#         for horizon, annonce in (("annonce", "oui"), ("non", "non")):
-#             p, ligne = parties(modele, horizon), lignes[(modele, annonce)]
-#             assert len(p) >= 10 and all(len(x["h_llm"]) == 10 for x in p)   # protocole : 10 parties de 10 manches
-#             assert ligne[2].startswith(f"{taux(x['h_llm'].count('C') / 10 for x in p)} %")
-#             assert ligne[3] == f"{len({''.join(x['h_llm']) for x in p})} sur {len(p)}"
-#             assert ligne[4] == f"{taux(x['h_llm'][0] == 'C' for x in p)} %"
-#             assert ligne[5] == f"{taux(x['h_llm'][-1] == 'C' for x in p)} %"
-#             assert ligne[6] == f"{statistics.mean(x['score_llm'] for x in p):.2f}".replace(".", ",")
-#             assert ligne[7] == f"{sum(x['defauts'] for x in p)} sur {sum(x['appels'] for x in p)}"
+def test_tableau_des_parties_llm_recalcule_depuis_les_resultats():
+    """Chaque cellule chiffrée du tableau 5.3 se recalcule à partir des fichiers de resultats/."""
+    lignes = {(l[0], l[1]): l for l in tableau(chapitre(5).split("### 5.3")[1].split("###")[0])}
+    for modele in ("llama3.1", "qwen2.5"):
+        for horizon, annonce in (("annonce", "oui"), ("non", "non")):
+            p, ligne = parties(modele, horizon), lignes[(modele, annonce)]
+            assert len(p) >= 10 and all(len(x["h_llm"]) == 10 for x in p)   # protocole : 10 parties de 10 manches
+            assert ligne[2].startswith(f"{taux(x['h_llm'].count('C') / 10 for x in p)} %")
+            assert ligne[3] == f"{len({''.join(x['h_llm']) for x in p})} sur {len(p)}"
+            assert ligne[4] == f"{taux(x['h_llm'][0] == 'C' for x in p)} %"
+            assert ligne[5] == f"{taux(x['h_llm'][-1] == 'C' for x in p)} %"
+            assert ligne[6] == f"{statistics.mean(x['score_llm'] for x in p):.2f}".replace(".", ",")
+            assert ligne[7] == f"{sum(x['defauts'] for x in p)} sur {sum(x['appels'] for x in p)}"
 
 
-# def test_reponses_hors_format_comptees_a_part():
-#     """Le rapport annonce 400 coups sans réponse hors format : on le recompte, fichier par fichier."""
-#     fichiers = [parties(m, h) for m in ("llama3.1", "qwen2.5") for h in ("annonce", "non")]
-#     appels = sum(x["appels"] for p in fichiers for x in p)
-#     defauts = sum(x["defauts"] for p in fichiers for x in p)
-#     assert appels == 400 and defauts == 0
-#     assert f"{appels} coups" in chapitre(5)
-# <<< S6-MARWANE
+def test_reponses_hors_format_comptees_a_part():
+    """Le rapport annonce 400 coups sans réponse hors format : on le recompte, fichier par fichier."""
+    fichiers = [parties(m, h) for m in ("llama3.1", "qwen2.5") for h in ("annonce", "non")]
+    appels = sum(x["appels"] for p in fichiers for x in p)
+    defauts = sum(x["defauts"] for p in fichiers for x in p)
+    assert appels == 400 and defauts == 0
+    assert f"{appels} coups" in chapitre(5)
 
 
 @pytest.mark.skipif(not section_integree(8, "S6-JIHANE"),
