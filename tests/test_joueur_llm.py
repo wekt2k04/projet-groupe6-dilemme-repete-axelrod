@@ -32,40 +32,38 @@ def joueur(textes, manches=10, annonce=False):
     return JoueurLLM(ModeleScripte(reponses=[reponse_finale(t) for t in textes]), manches, annonce)
 
 
-# >>> S5-MARWANE : tests du joueur LLM : partie contre TFT, hors format, sécurité (docs/taches/marwane_s5.md)
-# def test_partie_complete_contre_tft_avec_un_joueur_qui_trahit_toujours():
-#     j = joueur(["CHOIX : TRAHIR"] * 10)
-#     m1, m2, h1, h2 = match_detail(j, strategie_par_nom("TFT"), 10, 0.0, random.Random(0))
-#     assert h1 == ["D"] * 10 and h2 == ["C"] + ["D"] * 9
-#     assert (m1, m2) == (pytest.approx((5 + 9) / 10), pytest.approx(9 / 10))     # scores moyens par manche
-#     assert j.appels == 10 and j.defauts == 0
+def test_partie_complete_contre_tft_avec_un_joueur_qui_trahit_toujours():
+    j = joueur(["CHOIX : TRAHIR"] * 10)
+    m1, m2, h1, h2 = match_detail(j, strategie_par_nom("TFT"), 10, 0.0, random.Random(0))
+    assert h1 == ["D"] * 10 and h2 == ["C"] + ["D"] * 9
+    assert (m1, m2) == (pytest.approx((5 + 9) / 10), pytest.approx(9 / 10))     # scores moyens par manche
+    assert j.appels == 10 and j.defauts == 0
 
 
-# def test_les_reponses_sans_choix_sont_comptees_a_part():
-#     j = joueur(["CHOIX : TRAHIR", "euh", "", "CHOIX : COOPERER"], manches=4)
-#     _, _, h1, _ = match_detail(j, strategie_par_nom("toujours_C"), 4, 0.0, random.Random(0))
-#     assert h1 == ["D", DEFAUT, DEFAUT, "C"]
-#     assert j.defauts == 2 and j.appels == 4
-#     assert [r[3] for r in j.reponses] == [False, True, True, False]     # drapeau « valeur par défaut » par manche
+def test_les_reponses_sans_choix_sont_comptees_a_part():
+    j = joueur(["CHOIX : TRAHIR", "euh", "", "CHOIX : COOPERER"], manches=4)
+    _, _, h1, _ = match_detail(j, strategie_par_nom("toujours_C"), 4, 0.0, random.Random(0))
+    assert h1 == ["D", DEFAUT, DEFAUT, "C"]
+    assert j.defauts == 2 and j.appels == 4
+    assert [r[3] for r in j.reponses] == [False, True, True, False]     # drapeau « valeur par défaut » par manche
 
 
-# def test_le_prompt_contient_l_historique_et_le_numero_de_manche():
-#     capture = {}
+def test_le_prompt_contient_l_historique_et_le_numero_de_manche():
+    capture = {}
 
-#     class Espion(ModeleScripte):
-#         def _generate(self, messages, stop=None, run_manager=None, **kw):
-#             capture["texte"] = "\n".join(m.content for m in messages)
-#             return super()._generate(messages, stop, run_manager, **kw)
+    class Espion(ModeleScripte):
+        def _generate(self, messages, stop=None, run_manager=None, **kw):
+            capture["texte"] = "\n".join(m.content for m in messages)
+            return super()._generate(messages, stop, run_manager, **kw)
 
-#     j = JoueurLLM(Espion(reponses=[reponse_finale("CHOIX : COOPERER")] * 2), 10, True)
-#     j(["C"], ["D"], random.Random(0))
-#     texte = capture["texte"]
-#     assert "Manche 1: toi = COOPERER, adversaire = TRAHIR" in texte and "Manche 2." in texte
-#     assert "exactement 10 manches" in texte and "CHOIX : COOPERER" in texte
+    j = JoueurLLM(Espion(reponses=[reponse_finale("CHOIX : COOPERER")] * 2), 10, True)
+    j(["C"], ["D"], random.Random(0))
+    texte = capture["texte"]
+    assert "Manche 1: toi = COOPERER, adversaire = TRAHIR" in texte and "Manche 2." in texte
+    assert "exactement 10 manches" in texte and "CHOIX : COOPERER" in texte
 
 
-# def test_aucun_texte_de_modele_n_est_execute():
-#     """Une réponse qui ressemble à du code est lue comme du texte : coup par défaut, rien n'est exécuté."""
-#     j = joueur(["__import__('os').system('echo pirate')"], manches=1)
-#     assert j([], [], random.Random(0)) == DEFAUT and j.defauts == 1
-# <<< S5-MARWANE
+def test_aucun_texte_de_modele_n_est_execute():
+    """Une réponse qui ressemble à du code est lue comme du texte : coup par défaut, rien n'est exécuté."""
+    j = joueur(["__import__('os').system('echo pirate')"], manches=1)
+    assert j([], [], random.Random(0)) == DEFAUT and j.defauts == 1

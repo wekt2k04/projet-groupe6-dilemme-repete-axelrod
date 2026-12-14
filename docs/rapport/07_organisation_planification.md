@@ -1,19 +1,17 @@
 ## 7. Organisation et planification
 
-<!-- >>> S5-JIHANE : section 7.1, rôles et rotation (docs/taches/jihane_s5.md)
 ### 7.1 Rôles et rotation
 
 Le groupe compte quatre membres, et chacun tient un rôle, comme le demande le guide : chef de projet, quant (Python), développeur de l'agent et testeur. À la fin de la semaine 4, les rôles ont tourné d'un cran, de sorte que chacun a travaillé sur une autre partie du projet pendant la seconde période.
 
-| Membre | Rôle, semaines 1 à 4 | Rôle, semaines 5 à 7 | Présente en |
-|---|---|---|---|
-| Wilfried | Chef de projet et théorie | Quant / Python | S1, S7 |
-| Assia | Quant / Python | Développeuse de l'agent | S2 |
-| Marwane | Développeur de l'agent | Testeur | S5 |
-| Jihane | Testeuse | Cheffe de projet | S6 |
+| Membre   | Rôle, semaines 1 à 4      | Rôle, semaines 5 à 7    | Présente en |
+| -------- | ------------------------- | ----------------------- | ----------- |
+| Wilfried | Chef de projet et théorie | Quant / Python          | S1, S7      |
+| Assia    | Quant / Python            | Développeuse de l'agent | S2          |
+| Marwane  | Développeur de l'agent    | Testeur                 | S5          |
+| Jihane   | Testeuse                  | Cheffe de projet        | S6          |
 
 Le chef de projet a construit le socle du dépôt (structure, conventions, fiche de lecture, Gantt) et préparé le code et les documents du projet avec l'aide d'un assistant d'intelligence artificielle, comme le permet le cadre du module. Assia a intégré le module `jeux.py` final et le notebook 01 en semaine 2. À partir de la semaine 5, le projet a été livré en trois tranches hebdomadaires. Chaque tranche réserve à chaque membre une section liée à son rôle (un outil de l'agent, une fonction d'expérience, une série de tests ou une partie du rapport) : il l'intègre, la vérifie par un test dédié qui passe d'« ignoré » à « réussi », la pousse sur le dépôt sous son nom et doit savoir l'expliquer en séance. Les fiches de `docs/taches/` décrivent ces sections semaine par semaine. La présentation des points d'avancement tourne : chaque membre présente à son tour, puis le tour revient à Wilfried en semaine 7.
-<<< S5-JIHANE -->
 
 ### 7.2 Gantt prévu contre Gantt réalisé
 

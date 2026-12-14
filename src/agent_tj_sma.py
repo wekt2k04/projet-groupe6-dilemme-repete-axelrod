@@ -131,27 +131,25 @@ def replicateur_outil(strategies: list[str], generations: int = 200, manches: in
 OUTILS = [tournoi_axelrod, replicateur_outil]
 
 
-# >>> S5-ASSIA : outil seuils_actualisation branché à l'agent (docs/taches/assia_s5.md)
-# @tool
-# def seuils_actualisation(t: float = 5.0, r: float = 3.0, p: float = 1.0, s: float = 0.0) -> str:
-#     """Calcule les seuils d'actualisation delta au-delà desquels la coopération est stable à horizon indéterminé.
+@tool
+def seuils_actualisation(t: float = 5.0, r: float = 3.0, p: float = 1.0, s: float = 0.0) -> str:
+    """Calcule les seuils d'actualisation delta au-delà desquels la coopération est stable à horizon indéterminé.
 
-#     Args:
-#         t: gain de la tentation (trahir un coopérateur), 5 par défaut ; r: récompense de la coopération mutuelle (3) ;
-#         p: punition de la trahison mutuelle (1) ; s: gain du naïf (0).
-#     Returns: JSON avec la condition du dilemme (T > R > P > S et 2R > T + S), le seuil du rancunier
-#         (T-R)/(T-P) et le seuil de TFT, plus grand de (T-R)/(T-P) et (T-R)/(R-S).
-#     """
-#     dilemme = est_un_dilemme(t, r, p, s)
-#     if not dilemme:
-#         return _json({"outil": "seuils_actualisation", "dilemme": False,
-#                       "message": "Les gains ne vérifient pas T > R > P > S et 2R > T + S : ce n'est pas un dilemme répété."})
-#     return _json({"outil": "seuils_actualisation", "dilemme": True, "gains": {"T": t, "R": r, "P": p, "S": s},
-#                   "seuil_rancunier": seuil_rancunier(t, r, p), "seuil_tft": seuil_tft(t, r, p, s)})
+    Args:
+        t: gain de la tentation (trahir un coopérateur), 5 par défaut ; r: récompense de la coopération mutuelle (3) ;
+        p: punition de la trahison mutuelle (1) ; s: gain du naïf (0).
+    Returns: JSON avec la condition du dilemme (T > R > P > S et 2R > T + S), le seuil du rancunier
+        (T-R)/(T-P) et le seuil de TFT, plus grand de (T-R)/(T-P) et (T-R)/(R-S).
+    """
+    dilemme = est_un_dilemme(t, r, p, s)
+    if not dilemme:
+        return _json({"outil": "seuils_actualisation", "dilemme": False,
+                      "message": "Les gains ne vérifient pas T > R > P > S et 2R > T + S : ce n'est pas un dilemme répété."})
+    return _json({"outil": "seuils_actualisation", "dilemme": True, "gains": {"T": t, "R": r, "P": p, "S": s},
+                  "seuil_rancunier": seuil_rancunier(t, r, p), "seuil_tft": seuil_tft(t, r, p, s)})
 
 
-# OUTILS.append(seuils_actualisation)
-# <<< S5-ASSIA
+OUTILS.append(seuils_actualisation)
 
 SYSTEM_PROMPT = (
     "Tu es un assistant de théorie des jeux spécialisé dans le dilemme du prisonnier répété. "
