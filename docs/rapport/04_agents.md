@@ -6,7 +6,6 @@ Le guide décrit un agent du cours, `agent_tj_sma.py`, doté de dix outils. Ce c
 
 Avec la version 1.5, `create_agent` n'a plus de paramètre `verbose`, contrairement à l'ancien exécuteur d'agents. Notre fonction `interroger(agent, question, verbose=True)` reconstitue donc la trace à partir des messages échangés : elle affiche chaque appel d'outil avec ses arguments, le début du résultat (300 caractères) et chaque réponse, puis renvoie tous les messages. Ce paramètre `verbose` est le nôtre.
 
-<!-- >>> S6-ASSIA : sections 4.2 et 4.3, outils et validation (docs/taches/assia_s6.md)
 ### 4.2 Les trois outils
 
 | Outil | Arguments (valeur par défaut) | Plafonds |
@@ -22,7 +21,7 @@ Avec la version 1.5, `create_agent` n'a plus de paramètre `verbose`, contrairem
 Le premier niveau est le schéma : les types annotés sont vérifiés avant l'exécution, et une chaîne à la place d'une liste de stratégies, ou `manches="beaucoup"`, lèvent une `ValidationError`. Le schéma convertit en revanche `"200"` en 200, tolérance que reprennent nos contrôles. Le second niveau est dans l'outil : `_preparer` vérifie que les stratégies forment une liste sans doublon de noms connus, et que le bruit est dans $[0,1]$. Toute violation lève `ValueError`, que l'outil attrape et renvoie sous la forme `{"erreur": message}`, si bien que l'agent peut lire l'erreur et l'expliquer.
 
 Les paramètres coûteux sont ramenés dans l'intervalle autorisé, avec un avertissement dans la sortie. Le notebook 02 montre un appel avec $10^9$ manches et $10^6$ répétitions qui devient 1000 manches et 20 répétitions, avec les avertissements « manches ramené de 1000000000 à 1000 (plafond 1000) » et « repetitions ramené de 1000000 à 20 (plafond 20) ». Avec sept stratégies, soit 28 paires, un appel joue au plus 560 000 manches.
-<<< S6-ASSIA -->
+
 
 ### 4.4 Sécurité
 
